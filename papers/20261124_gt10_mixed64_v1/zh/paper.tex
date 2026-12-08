@@ -1,0 +1,229 @@
+\documentclass[UTF8,a4paper,twocolumn,fontset=none,zihao=5]{ctexart}
+
+\usepackage[top=19mm,bottom=20mm,left=18mm,right=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setCJKmainfont[BoldFont={Noto Sans CJK SC}]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\ctexset{section={format=\large\bfseries\raggedright},
+  subsection={format=\normalsize\bfseries\raggedright}}
+\hypersetup{
+  pdftitle={面向多模态近似最近邻搜索的查询感知入口选择与残差补点},
+  pdfauthor={匿名作者},
+  pdflang={zh-CN}
+}
+\setlength{\columnsep}{7mm}
+\raggedbottom
+
+\newcommand{\unit}{\operatorname{unit}}
+
+\title{\bfseries 面向多模态近似最近邻搜索的\\查询感知入口选择与残差补点}
+\author{匿名作者}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+图式近似最近邻搜索从少量入口出发，在固定宽度的候选池中保留当前得分较高的顶点。本文复用搜索入口，为遍历可能漏掉的真实近邻提供候选。GT10 将训练查询的前十个真实近邻分配给入口，再按归属汇总查询方向，形成入口画像。在线路由从中选出三个真实入口，交给主图搜索。Mixed64 根据多个搜索宽度下实际出现的遗漏，为每个入口构建至多含 64 个编号的候选表。搜索结束后，系统读取三个入口的表项，对候选逐一精算，再与主搜索结果合并。在四套多模态数据的单线程实验中，补点提高了 155 个同宽度配置中 154 个配置的召回率。WebVid 的 Recall@100 目标为 75.5\%，COCO 的目标为 97\%，采用各方法最快的实测达标配置时，加入补点后吞吐分别提高 14.9\% 和 38.4\%。在两套欧氏距离数据上，GT10 入口选择也取得了吞吐收益。
+
+\smallskip
+\noindent\textbf{关键词}\quad 近似最近邻搜索，图搜索，多模态检索，查询路由
+\end{abstract}
+
+\section{引言}
+
+在 WebVid 2.5M 上，从三个按查询选出的入口开始搜索，宽度设为 204，可以召回前 100 个真实近邻中的 72.65\%。主搜索结束后，从这三个入口对应的短表中取出候选并重新评分，召回率升至 75.72\%。如果目标是达到 75.5\% 召回率，仅使用主搜索时，最快达标的实测宽度为 256。加入补点后，宽度 204 已经足够。
+
+这个例子涉及图搜索中的两个决定。一个是从哪里开始。在跨模态检索中，图顶点由图像或视频向量构成，输入却是文本向量。选择入口时，可以利用哪些查询的近邻落在入口附近，刻画该入口适合服务的查询。另一个决定出现在搜索已经找到大部分答案之后。扩大搜索宽度可以给遍历留下更多候选。如果历史搜索反复漏掉某些近邻，也可以直接取出这些编号，用当前查询检验它们。
+
+我们用训练查询的真实近邻为两个阶段提供监督。GT10 将每条训练查询的前十个近邻关联到一小组真实图顶点，利用这些关联构建查询空间中的入口画像。Mixed64 观察三入口联合搜索在不同宽度下漏掉了哪些近邻，再把可补的候选存到入口对应的列表中。选中同一入口的查询共享列表，候选能否进入答案由当前查询的得分决定。
+
+本文提出以真实近邻为监督的入口画像构建方法，以及结合多个搜索宽度的残差补点训练方法。实验分别检验入口选择和补点的贡献。补点在四套多模态数据上独立运行 $K=1$ 和 $K=100$ 的搜索，入口选择还在 Deep10M 和 BIGANN-SIFT10M 上以欧氏距离检验。
+
+\section{问题设定}
+\label{sec:setting}
+
+设底库向量为 $X=\{x_1,\dots,x_n\}$，$G$ 为在这些向量上预建的近邻图。对查询 $q$，$s(q,x)$ 表示原检索度量下的得分，分数越高，排名越靠前。多模态数据使用内积，欧氏距离实验使用平方欧氏距离的负值。记该得分下排名前 $K$ 的真实近邻编号为 $T_K(q)$，系统返回的编号为 $\widehat R_K(q)$。本文以各查询的 $|T_K(q)\cap\widehat R_K(q)|/K$ 的均值衡量召回率。
+
+主搜索在 NSG（Navigating Spreading-out Graph）上运行\cite{fu2019nsg}。宽度为 $L$ 的遍历维护一个共享候选池，返回所发现的得分最高的 $K$ 个编号。记 $H(q)$ 为 GT10 选出的三个入口，以它们初始化候选池后的搜索结果记为 $R_{K,L}(q)$。下述两个阶段均使用已有图及原检索度量。入口选择提供起始编号，补点在 $R_{K,L}(q)$ 形成后执行。
+
+\section{GT10 入口选择}
+\label{sec:gt10}
+
+\subsection{选取入口顶点}
+
+给定一组开发查询及其前 100 个真实近邻，从底库选取一小组互不重复的入口编号 $\mathcal H$。先对归一化后的查询执行球面 $k$-means。对每个簇，按照与质心的余弦相似度从高到低遍历查询，并依次考察每条查询的邻居。遇到第一个尚未被任何簇选用的编号时，将对应顶点作为该簇的入口。如果仍有空缺，则继续扫描开发查询的邻居列表补足。由此得到的入口是代表性查询邻域中的真实图顶点。
+
+\subsection{利用前十个近邻构建入口画像}
+
+以 $\bar v=\unit(v)$ 表示向量 $v$ 的单位化结果。对一个真实近邻 $x$，计算其与入口 $h\in\mathcal H$ 的相似度 $\bar x^\top\bar x_h$，记分配到入口 $h$ 的权重为 $w_h(x)$。硬归属将全部权重分给相似度最高的入口。软归属按下式分配。
+\begin{equation}
+w_h(x)=
+\frac{\exp(\bar x^\top\bar x_h/\tau)}
+     {\sum_{g\in\mathcal H}\exp(\bar x^\top\bar x_g/\tau)} .
+\end{equation}
+为确定软归属温度 $\tau$，对每条画像拟合查询取其第一近邻，计算该近邻得分最高的两个入口之间的分差。令 $\tau$ 取这些分差的中位数与 $10^{-4}$ 中较大的值。
+
+拟合查询 $q_i$ 分给入口 $h$ 的权重由其前十个真实近邻共同决定。
+\begin{equation}
+a_{ih}=\frac{1}{10}\sum_{x\in T_{10}(q_i)} w_h(x).
+\end{equation}
+将入口本身的单位向量与按权重汇总的查询方向相加，再单位化得到画像。
+\begin{equation}
+p_h=\unit\!\left(\bar x_h+\sum_i a_{ih}\bar q_i\right).
+\label{eq:profile}
+\end{equation}
+每条查询的总权重为 1。当它的十个近邻分属多个入口时，多个画像按各自的归属份额吸收这条查询的方向。例如，近邻归属集中在两个入口时，两个画像都会收到相应的贡献。
+
+入口画像存入一个小规模 HNSW 索引\cite{malkov2020hnsw}，其中 $M=16$，构建搜索参数为 200，查询搜索参数为 10。路由按 $q^\top p_h$ 检索三个入口编号。主搜索从对应的原始顶点出发，按照原任务的度量对原始底库向量评分。式\eqref{eq:profile}中的画像用于路由，结果排序沿用底库的检索得分。
+
+\section{Mixed64 残差补点}
+\label{sec:mixed}
+
+\subsection{记录三入口搜索的遗漏}
+
+三个入口也可作为查询残差候选的索引。离线阶段以 $K=100$ 回放训练查询的完整三入口搜索。对训练查询 $q_i$ 和回放宽度 $\ell$，记录搜索结果中缺失的真实近邻。
+\begin{equation}
+M_{i,\ell}=T_{100}(q_i)\setminus R_{100,\ell}(q_i).
+\end{equation}
+每个满足 $x\in M_{i,\ell}$ 的三元组 $(i,\ell,x)$ 表示一次遗漏事件。该事件关联到 $H(q_i)$ 中的全部三个入口，因为查询可以通过任意一个入口的列表取到 $x$。同一编号如果在两个宽度下都遗漏，则分别记为两个事件。
+
+多档回放使候选表能够利用不同搜索预算下的遗漏。对多条查询、多个宽度反复缺失的编号，可以对应多次可能的召回增益。对一条查询在一个宽度下的特定遗漏，三个入口只需有一个提供该编号即可覆盖事件。
+
+\subsection{按联合覆盖构建候选表}
+
+设 $P_h$ 是入口 $h$ 的有序列表。当 $x\in\bigcup_{h\in H(q_i)}P_h$ 时，事件 $(i,\ell,x)$ 已被覆盖。将编号 $x$ 添加入入口 $h$ 的列表的边际增益为
+\begin{equation}
+\Delta(h,x)=\left|
+  \{(i,\ell,x)\in\mathcal U : h\in H(q_i)\}
+\right|,
+\label{eq:marginal}
+\end{equation}
+其中 $\mathcal U$ 为尚未覆盖的事件集合。每一步在满足列表容量的选项中，选择边际增益最大的正收益组合 $(h,x)$，将 $x$ 追加到 $P_h$，再从 $\mathcal U$ 中移除此次覆盖的事件。其他入口即使也能提供 $x$，也只计算各自仍能新增覆盖的部分。
+
+构表分两步进行。先用 16,000 条查询在 $\ell=200$ 下回放，将每个入口的候选容量依次扩到 8、16 和 32，保留先选中的高覆盖编号及其顺序。再从扩充后的训练集采集 $\ell\in\{176,192,208\}$ 下出现的遗漏，标记原有列表已覆盖的事件，并按式\eqref{eq:marginal}继续填表，直到每个入口最多保留 64 个编号。扩充后，COCO 和 Flickr30k 各回放 20,096 条查询，WebVid 和 Yandex 各回放 24,192 条。同一数据集的 $K=1$ 和 $K=100$ 在线搜索共用一张表。
+
+\subsection{精算并合并结果}
+
+查询得到初步结果 $R_{K,L}(q)$ 后，取三个入口的候选列表并集，去除已在结果中的编号。
+\begin{equation}
+C(q)=
+\left(\bigcup_{h\in H(q)} P_h\right)\setminus R_{K,L}(q).
+\end{equation}
+系统按原检索度量为 $C(q)$ 中的编号精算得分，复用主搜索已有得分，从两部分结果中留下得分最高的 $K$ 个编号。三个列表在去重前至多提出 192 个候选。表中每个编号占 32 位，每行另存一个字节的候选数。本文四套多模态数据的补点表大小约为 205--206\,KiB。在线查询使用冻结的路由、图和候选表，真实近邻标签用于离线拟合和评估。
+
+在得分及同分排序规则一致时，并集中任何属于真实前 $K$ 的编号都会保留在合并结果中，因为底库中至多有 $K-1$ 个编号排在它前面。因此，在同一搜索宽度下，合并新找回的真实近邻数等于 $C(q)$ 中的真实近邻数。评价吞吐时，我们检验缩窄遍历节省的时间能否覆盖补点精算的开销。
+
+\section{实验评估}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/recall-qps-k1.png}
+\caption{$K=1$ 的召回率--吞吐曲线。每个测点对应一个搜索宽度，吞吐取两次完整查询批次的均值。}
+\label{fig:k1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/recall-qps-k100.png}
+\caption{$K=100$ 的召回率--吞吐曲线。补点表与图\ref{fig:k1}所用版本相同。}
+\label{fig:k100}
+\end{figure*}
+
+\subsection{数据集与测量设置}
+
+表\ref{tab:data}列出四套多模态数据。COCO 和 Flickr30k 使用公开的图像与文本向量，按源样本身份划分查询用途。COCO 采用 train2017 图像及第一条描述的 CLIP ViT-B/32 向量\cite{lin2014coco,cocofeatures}。Flickr30k 采用其发布的图像和文本嵌入\cite{young2014flickr,flickrfeatures}。WebVid 使用由 RoarGraph 发布的 2.5M 文本到视频集合的 CLIP 特征\cite{bain2021webvid,chen2024roargraph}。Yandex 使用公开文本到图像基准底库中的前 1,000 万个向量\cite{yandex,bigann}。召回率以对应底库上的穷举内积近邻为基准。用于拟合与评估的查询身份互不重叠。Flickr30k 扩充回放时从画像拟合集复用 4,096 条去重查询。
+
+\begin{table}[t]
+\caption{多模态数据与多档补点回放规模}
+\label{tab:data}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+数据集 & 底库规模 & 维度 & 入口数 & 回放查询数 \\
+\midrule
+COCO & 118,272 & 512 & 815 & 20,096 \\
+Flickr30k & 31,782 & 512 & 815 & 20,096 \\
+WebVid 2.5M & 2,505,000 & 512 & 815 & 24,192 \\
+Yandex T2I & 10,000,000 & 200 & 821 & 24,192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GT10 在 COCO、Flickr30k 和 Yandex 上采用硬归属，在 WebVid 上采用软归属。GT10 与 GT10+Mixed64 共用路由索引、底图、查询顺序和内积搜索内核。每个数据集沿用既有的 3,072 条评估查询，分别运行 $K=1$ 与 $K=100$。共有 155 种数据集、$K$ 和搜索宽度的组合。每种方法在固定 CPU 核上以单线程运行两次完整批次，取两次 QPS 的算术平均。计时覆盖路由、主搜索、按需执行的补点、结果复制及批次对象的分配与释放。装载和预热在计时前完成，真实近邻评分在计时后进行。同一测点的两次返回结果一致。
+
+在给定召回目标下，各方法均取实测达到该门槛的配置中吞吐最高的一点。表中同时报告各点所用的 $L$ 与实际召回率。两种方法均可超过目标，其实际召回率可有差异。
+
+\subsection{多模态数据的入口选择收益}
+
+将 GT10 与固定入口的 NSG 单独比较，两者使用相同的底图、评估查询和优化后的主搜索内核。每点在固定 CPU 核上以单线程运行两次完整批次。WebVid 在 $L=200$ 时，GT10 将 Recall@1 从 77.41\% 提高到 80.50\%，吞吐从 1,558 提高到 1,668 QPS。Yandex 在相同宽度下，Recall@100 从 88.01\% 提高到 88.82\%，吞吐从 1,380 提高到 1,503 QPS。这组对照测量按查询选择三个入口的收益。
+
+\subsection{多模态数据的补点收益}
+
+图\ref{fig:k1}和图\ref{fig:k100}给出 GT10 与 GT10+Mixed64 的召回率--吞吐曲线。保持 $L$ 一致时，补点提高了 155 个配置中 154 个配置的召回率。在 WebVid 上，$L=204$ 时的 Recall@100 增加 3.07 个百分点，使该宽度达到 75.5\% 的召回目标。加补点的实测吞吐为 1,774 QPS，仅用主搜索的最快达标配置为 1,544 QPS。
+
+表\ref{tab:targets}给出三套数据的代表性达标配置。COCO 要达到 97\% 的 Recall@100，补点把所需宽度从 320 降到 196，吞吐提高 38.4\%。在 Flickr30k 上，宽度 192 达到 97.5\% 的 Recall@100 目标，吞吐提高 3.5\%。从 $K=100$ 搜索遗漏中训练出的候选表，也能为 $K=1$ 的检索带来收益。WebVid 在 84\% 的 Recall@1 目标下，补点前后分别达到 1,257 和 2,031 QPS。Flickr30k 在 99.5\% 的 Recall@1 目标下，吞吐提高 11.9\%。
+
+\begin{table*}[t]
+\caption{代表性召回目标下的最快实测达标配置。$R$ 表示实际召回率。QPS 计入候选精算与结果合并。}
+\label{tab:targets}
+\centering
+\small
+\begin{tabular}{@{}lrr|rrr|rrr|r@{}}
+\toprule
+& & & \multicolumn{3}{c|}{GT10} & \multicolumn{3}{c|}{GT10+Mixed64} & \\
+数据集 & $K$ & 目标召回 & $L$ & $R$（\%） & QPS & $L$ & $R$（\%） & QPS & QPS 增幅 \\
+\midrule
+COCO & 100 & 97.0\% & 320 & 97.514 & 1,995 & 196 & 97.025 & 2,761 & 38.4\% \\
+Flickr30k & 1 & 99.5\% & 160 & 99.544 & 3,358 & 128 & 99.642 & 3,756 & 11.9\% \\
+Flickr30k & 100 & 97.5\% & 216 & 97.509 & 2,640 & 192 & 97.619 & 2,733 & 3.5\% \\
+WebVid 2.5M & 1 & 84.0\% & 320 & 84.505 & 1,257 & 176 & 84.147 & 2,031 & 61.6\% \\
+WebVid 2.5M & 100 & 75.5\% & 256 & 75.666 & 1,544 & 204 & 75.722 & 1,774 & 14.9\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+当搜索宽度下降所节省的时间足以支付补点开销时，完整链路的吞吐便会提高。四套数据上，两种方法均达到的 59 个目标中，加入补点在 45 个目标上更快。COCO、Flickr30k 和 WebVid 的 44 个共同达标目标都在其中。这 45 个目标上，补点较慢的一次计时仍快于 GT10 较快的一次。同宽度比较衡量多找回了多少近邻，同门槛比较衡量达到所需召回率的完整时间。
+
+\subsection{欧氏距离数据的入口选择收益}
+
+在 Deep10M 与 BIGANN-SIFT10M 上，比较 GT10 与固定入口的 NSG\cite{bigann}。每个数据集内，两种方法共用主搜索内核和底图。GT10 采用软归属，使用 10,000 条查询，每个点以单线程完成三次墙钟计时。表\ref{tab:euclidean}比较达到 90\% 召回目标的最快测点，GT10 在选出的配置上吞吐提高 3.2\%--17.4\%。这组实验说明按查询选择入口也可以改善欧氏距离检索的吞吐。
+
+\begin{table}[t]
+\caption{欧氏距离数据上 90\% 召回目标下 GT10 相对固定入口 NSG 的 QPS 增幅。}
+\label{tab:euclidean}
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+数据集 & Recall@1 & Recall@100 \\
+\midrule
+Deep10M & 17.4\% & 6.2\% \\
+BIGANN-SIFT10M & 6.0\% & 3.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{相关工作}
+
+NSG 在稀疏近邻图上使用指定顶点作为搜索入口\cite{fu2019nsg}。HNSW 借助分层图抵达合适的区域，再搜索底层图\cite{malkov2020hnsw}。GATE 通过对比学习得到面向查询的入口表示，并在这些入口上构建小规模导航图\cite{ruan2025gate}。本文根据真实近邻对入口的显式归属构建入口画像，并用同一组顶点编号索引遍历后的补点候选。
+
+RoarGraph 根据查询与底库之间的近邻关系构建投影图，改善查询和底库分布不同时的图导航\cite{chen2024roargraph}。本文同样利用查询与底库近邻的关联来刻画入口。在已有图上进行搜索后，再对候选直接评分。候选表由给定宽度下实际搜索返回的遗漏拟合，使其针对主搜索的剩余误差。
+
+\section{结论}
+
+GT10 从训练查询的真实近邻出发，在查询空间中构建入口画像。Mixed64 复用选中的入口，给出有限宽度遍历中可能漏掉的近邻候选。WebVid、COCO 和 Flickr30k 的实测结果表明，较窄的图搜索配合少量候选精算，可以在达到给定召回目标时节省完整查询时间。
+
+\begingroup
+\footnotesize
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\endgroup
+\end{document}

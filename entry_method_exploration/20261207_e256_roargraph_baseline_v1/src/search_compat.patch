@@ -1,0 +1,25 @@
+--- upstream/index_bipartite.cpp
++++ e256/index_bipartite_search.cpp
+@@ -2371,8 +2371,11 @@
+             // if (visited.find(nbr) != visited.end()) {
+             // _mm_prefetch((char *)(visited_array + *(cur_nbrs + j)), _MM_HINT_T0);
+             // if (j + 1 <= projection_graph_[cur_id].size()) {
+-            _mm_prefetch((char *)(visited_array + *(cur_nbrs + j + 1)), _MM_HINT_T0);
+-            _mm_prefetch((char *)(data_bp_ + *(cur_nbrs + j + 1) * dimension_), _MM_HINT_T0);
++            if (j + 1 < projection_graph_[cur_id].size()) {
++                const uint32_t next = cur_nbrs[j + 1];
++                _mm_prefetch((char *)(visited_array + next), _MM_HINT_T0);
++                _mm_prefetch((char *)(data_bp_ + next * dimension_), _MM_HINT_T0);
++            }
+             // }
+             // _mm_prefetch((char *)(data_bp_ + *(cur_nbrs + j) * dimension_), _MM_HINT_T0);
+             if (visited_array[nbr] != visited_array_tag) {
+@@ -2683,7 +2686,7 @@
+         }
+     }
+ 
+-    data_bp_ = data_align(base_data, base_num, base_dim);
++    data_bp_ = base_data;
+     // data_sq_ = data_align(sampled_query_data, sq_num, q_dim);
+ 
+     nd_ = base_num;

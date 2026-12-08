@@ -1,0 +1,21 @@
+{
+  "base_n": 118272,
+  "cpu": 15,
+  "d": 512,
+  "hnsw": "/data/netg/ACSG/entry_method_exploration/20261207_e255_paper_main_baselines_v1/indices/coco.faiss",
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/data/coco.teacher",
+  "queries": {
+    "d": 512,
+    "format": "raw_f32",
+    "n": 20096,
+    "path": "/data/netg/ACSG/entry_method_exploration/20261123_coco_b64_multibudget_training_v1/models/train/queries.f32"
+  },
+  "router": {
+    "W": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/W.f32",
+    "graph": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/router.hnsw",
+    "ids": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/ids.i32",
+    "name": "hard",
+    "route_order": "heap_pop"
+  },
+  "threads": 1
+}

@@ -1,5 +1,19 @@
 # ACSG 当前结论
 
+[E260_paper_assets_v1](entry_method_exploration/20261208_e260_paper_assets_v1/report.md) 补齐 Flickr30k 与 Yandex first10M 的完整训练单阶段 Greedy64。新增 207 点、414 批 CPU15 单线程完整计时，138 个控制点与 E255 原生返回逐字节一致。四集主方法统一为单阶段贪心，半近似比对应训练漏点覆盖。Flickr30k 对纯 GT10 更快 12/12（慢遍仍快 12），对 Mixed64 更快 9/12（慢遍仍快 7）；Yandex first10M 对纯 GT10 更快 1/15（慢遍仍快 1），对 Mixed64 更快 8/15（慢遍仍快 3）。[六套英文论文图与六张 LaTeX 表](paper_assets_20261208/MANIFEST.md)。
+
+[E259_hnsw_plugin_generality_v1](entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/report.md) 完成 COCO、WebVid 2.5M 的冻结 HNSW 四臂对照。真 K1/K100 共 296 点、592 批 CPU15 单线程。原生返回与 E255 的 66 个交叠点逐字一致，索引全文件 SHA-256 保持一致。Greedy32 和 Greedy64 各自在 38/38 个固定门槛慢遍快于原生 HNSW 及纯 HNSW+GT10 的快遍（WebVid 25、COCO 13）。最高均值达标比 2.375×。[逐门槛 CSV](entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/analysis/hnsw_plugin_targets.csv)
+
+[E258_sensitivity_overhead_gate_v1](entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/report.md) 完成两集敏感性、七集独立分段及离线启用验证。校准开 COCO、Flickr30k、WebVid 2.5M，关 Yandex first10M、Deep10M、BIGANN-SIFT10M、GIST1M（预期 7/7）。110 个 E255 门槛中 Auto-Gated 达标 108 个，纯 GT10 103 个。共同达标中 43/103 个均值更快，43 个慢遍仍快。真 K1/K100 共 802 个正常测点及 18 个独立分段点。
+
+[E257_core_ablations_v1](entry_method_exploration/20261208_e257_core_ablations_v1/report.md) 完成 WebVid 2.5M、COCO 真 K1/K100 两项消融，774 点、1548 批 CPU15 单线程完整计时。Greedy64 对 Freq64 多覆盖 100,248/60,088 个三档训练漏点，达标 QPS 更快 14/37 个共同门槛。相对封存 Mixed64 更快 24/37 个。GATE+Greedy64 对纯 GATE 更快 29/32 个，29 个慢遍仍领先。训练覆盖、两阶段与单档对照、路由交互及实际达标 L 见报告。
+
+[E256_roargraph_baseline_v1](entry_method_exploration/20261207_e256_roargraph_baseline_v1/report.md) 对齐 E255 的公开物理查询窗、raw-IP 与固定召回门槛。4 集（含 Yandex first10M） 真 K1/K100、381 点、762 个 CPU15 单线程完整批次。Mixed64 在与 RoarGraph 共同达标的 64 个 E255 门槛中快 20 个。整图重建与冻结图更新成本见并列表。
+
+[E255_paper_main_baselines_v1](entry_method_exploration/20261207_e255_paper_main_baselines_v1/report.md) 已汇总七集六方法的 1,584 个测点和 110 个固定召回门槛。四套多模态的五条 NSG 族曲线同期重跑，经典 L2 复用 E253 的 GT10 三臂。
+
+E254 补齐四套多模态的纯 GT10、GT10+B32、GT10+Mixed64 同期对照。真 K1/K100、465 点、930 批。Mixed64 对纯 GT10 在 59 个共同门槛中快 45 个，慢遍同为 45 个。COCO、Flickr30k 和 WebVid 为 44/44，Yandex 为 1/15。代表门槛相对纯 GT10 达标 QPS 为 WebVid K1 84% +61.58%、K100 75.5% +14.85%、COCO K100 97% +38.39%。各自取最快的实际达标 L，实际召回见表。[E254 报告](entry_method_exploration/20261124_gt10_b32_mixed64_multimodal_v1/report.md)。
+
 E253 在 E252 的三套经典平方 L2 数据上补入纯 GT10 并重跑三方法。真 K1/K100 共 288 点、576 批。44 个固定召回目标中纯 GT10 最快 41 个，Mixed64 最快 3 个。GIST 的 K1 96% 和 K100 85% 相对纯 GT10 达标 QPS 分别 +14.32% 和 +2.36%，慢遍仍快。SIFT K100 的 99.8% 同 L 只快 0.27%，重复范围交叠。[E253 三曲线报告](entry_method_exploration/20261123_gt10_b32_mixed64_classical_v1/report.md)。
 
 E252 扩到三套经典平方 L2 真数据 Deep10M、BIGANN-SIFT10M、GIST1M，真 K1/K100，共 192 点、384 批单线程完整计时。同 L 的 96 个比较中 Mixed64 提高 62 个、持平 34 个，每查询额外精算约 86–96 个候选。Deep 和 SIFT 的 28 个共同达标目标都由 B32 更快达到。GIST 仅 K1 的 96%（+16.94%）和 K100 的 85%（+6.03%）目标较快，均为小召回增量跨过预设门槛后降低 L。经典 L2 常规补点继续用 B32。[E252 报告](entry_method_exploration/20261123_b64_classical_retest_v1/report.md)。

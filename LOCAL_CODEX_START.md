@@ -1,5 +1,9 @@
 # ACSG 本地 Codex 入口
 
+2026-12-08 最新研究结果与论文素材见[研究快照](research_snapshots/20261208_acsg_e260/README.md)。
+
+四套多模态的纯 GT10 与补点同期对照见 [E254](experiment_history/254_gt10_b32_mixed64_multimodal_v1.md)。465 点、930 批，包含三方法完整曲线和论文正文用的 GT10 与 Mixed64 双曲线。
+
 经典 L2 三曲线同期比较见 [E253](experiment_history/253_gt10_b32_mixed64_classical_v1.md)，288 点、576 批。纯 GT10 在 44 个固定目标中最快 41 个，GIST 有两个慢遍也更快的 Mixed64 达标点。
 
 经典平方 L2 的 Mixed64 迁移见 [E252](experiment_history/252_b64_classical_retest_v1.md)。Deep10M、BIGANN-SIFT10M、GIST1M 的 192 点、384 批已结束，除 GIST 两个局部门槛外 B32 达标更快。
@@ -43,5 +47,3 @@ E216 在 COCO、WebVid 跑在线近邻补点，主网格 160 点、320 批，局
 先读 AGENTS、summary、spec、s-target、s-experiment，再读 [E211 报告](entry_method_exploration/20261120_span4_production_default_v1/report.md)、[E211 历史卡片](experiment_history/211_span4_production_default_v1.md)、[状态](entry_method_exploration/20261120_span4_production_default_v1/state.json)及[发布验证](entry_method_exploration/20261120_span4_production_default_v1/reviews/release_dispatch.json)。
 
 后续 raw-IP GT10 性能实验链接新构建的 ACSG 或使用[发布构建记录](entry_method_exploration/20261120_span4_production_default_v1/release/build.json)。查历史实验时使用其冻结二进制。[切换前源码与文档](entry_method_exploration/20261120_span4_production_default_v1/source_before/)及[旧数据简档](experiment_history/_maintenance/20261119_obsolete_payload_prune_v1/archive_index.md)。
-
-GitHub 阅读入口与外部数据依赖见[本次发布](research_snapshots/20261124_acsg_research/README.md)。

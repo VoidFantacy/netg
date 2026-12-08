@@ -1,0 +1,21 @@
+{
+  "base_n": 2505000,
+  "cpu": 15,
+  "d": 512,
+  "hnsw": "/data/netg/ACSG/entry_method_exploration/20261207_e255_paper_main_baselines_v1/indices/webvid2_5m_light_v1.faiss",
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/data/webvid2_5m_light_v1.teacher",
+  "queries": {
+    "d": 512,
+    "format": "raw_f32",
+    "n": 24192,
+    "path": "/data/netg/ACSG/entry_method_exploration/20261123_b64_multibudget_training_v1/models/train/queries.f32"
+  },
+  "router": {
+    "W": "/data/netg/ACSG/entry_method_exploration/20260915_gate_l2_r1_r100_v1/models/webvid2_5m_light_v1/gt10_soft_t1/W.f32",
+    "graph": "/data/netg/ACSG/entry_method_exploration/20260915_gate_l2_r1_r100_v1/results/webvid2_5m_light_v1/k100/GT10-soft-t1.hnsw",
+    "ids": "/data/netg/ACSG/entry_method_exploration/20260915_gate_l2_r1_r100_v1/inputs/webvid2_5m_light_v1/gt10.ids.i32",
+    "name": "soft",
+    "route_order": "sorted_ids"
+  },
+  "threads": 1
+}

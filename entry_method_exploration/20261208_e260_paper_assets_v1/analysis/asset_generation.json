@@ -1,0 +1,849 @@
+{
+  "auto_gate": {
+    "both": 103,
+    "gt_reached": 103,
+    "reached": 108,
+    "stable": 43,
+    "total": 110,
+    "wins": 43
+  },
+  "hnsw_peak": {
+    "HNSW+Route+SRC-32": [
+      2.2498204473442818,
+      "WebVid 2.5M, Recall@1 80\\%"
+    ],
+    "HNSW+Route+SRC-64": [
+      2.375196385395885,
+      "WebVid 2.5M, Recall@1 90\\%"
+    ]
+  },
+  "hnsw_targets": 38,
+  "hnsw_wins": {
+    "HNSW+Route+SRC-32": 38,
+    "HNSW+Route+SRC-64": 38
+  },
+  "main_targets": [
+    {
+      "K": 1,
+      "dataset": "COCO",
+      "methods": {
+        "GATE": null,
+        "HNSW": {
+          "K": 1,
+          "budget": 256,
+          "dataset": "COCO",
+          "experiment": "E255",
+          "hits": 3042,
+          "method": "HNSW",
+          "qps": 1955.1627781046768,
+          "qps_r1": 1949.593090411589,
+          "qps_r2": 1960.732465797765,
+          "recall": 0.990234375
+        },
+        "NSG": null,
+        "Ours": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "COCO",
+          "experiment": "E257",
+          "hits": 3042,
+          "method": "Ours",
+          "qps": 3095.2527346494057,
+          "qps_r1": 3095.9364930547176,
+          "qps_r2": 3094.568976244094,
+          "recall": 0.990234375
+        },
+        "Ours-B32": {
+          "K": 1,
+          "budget": 176,
+          "dataset": "COCO",
+          "experiment": "E255",
+          "hits": 3043,
+          "method": "Ours-B32",
+          "qps": 2998.9754747416055,
+          "qps_r1": 2996.619079155872,
+          "qps_r2": 3001.3318703273394,
+          "recall": 0.9905598958333334
+        },
+        "Ours-Route": null,
+        "RoarGraph": {
+          "K": 1,
+          "budget": 132,
+          "dataset": "COCO",
+          "experiment": "E256",
+          "hits": 3042,
+          "method": "RoarGraph",
+          "qps": 2976.810378383635,
+          "qps_r1": 2991.0256407922166,
+          "qps_r2": 2962.595115975053,
+          "recall": 0.990234375
+        }
+      },
+      "target": 0.99
+    },
+    {
+      "K": 100,
+      "dataset": "COCO",
+      "methods": {
+        "GATE": {
+          "K": 100,
+          "budget": 320,
+          "dataset": "COCO",
+          "experiment": "E255",
+          "hits": 299566,
+          "method": "GATE",
+          "qps": 1865.8177827256166,
+          "qps_r1": 1865.3755694738252,
+          "qps_r2": 1866.259995977408,
+          "recall": 0.9751497395833333
+        },
+        "HNSW": {
+          "K": 100,
+          "budget": 288,
+          "dataset": "COCO",
+          "experiment": "E255",
+          "hits": 298804,
+          "method": "HNSW",
+          "qps": 1708.519039572338,
+          "qps_r1": 1704.347245119133,
+          "qps_r2": 1712.6908340255432,
+          "recall": 0.9726692708333333
+        },
+        "NSG": {
+          "K": 100,
+          "budget": 320,
+          "dataset": "COCO",
+          "experiment": "E255",
+          "hits": 299592,
+          "method": "NSG",
+          "qps": 1858.5501571778348,
+          "qps_r1": 1846.4646680761905,
+          "qps_r2": 1870.635646279479,
+          "recall": 0.975234375
+        },
+        "Ours": {
+          "K": 100,
+          "budget": 196,
+          "dataset": "COCO",
+          "experiment": "E257",
+          "hits": 298098,
+          "method": "Ours",
+          "qps": 2578.1350813414347,
+          "qps_r1": 2595.2095058144782,
+          "qps_r2": 2561.0606568683907,
+          "recall": 0.97037109375
+        },
+        "Ours-B32": {
+          "K": 100,
+          "budget": 216,
+          "dataset": "COCO",
+          "experiment": "E255",
+          "hits": 298223,
+          "method": "Ours-B32",
+          "qps": 2508.0733365922088,
+          "qps_r1": 2519.9545930759973,
+          "qps_r2": 2496.19208010842,
+          "recall": 0.9707779947916667
+        },
+        "Ours-Route": {
+          "K": 100,
+          "budget": 320,
+          "dataset": "COCO",
+          "experiment": "E257",
+          "hits": 299564,
+          "method": "Ours-Route",
+          "qps": 1885.528385080425,
+          "qps_r1": 1898.6936548828724,
+          "qps_r2": 1872.3631152779778,
+          "recall": 0.9751432291666666
+        },
+        "RoarGraph": {
+          "K": 100,
+          "budget": 154,
+          "dataset": "COCO",
+          "experiment": "E256",
+          "hits": 298023,
+          "method": "RoarGraph",
+          "qps": 2622.881291128927,
+          "qps_r1": 2635.9296470686095,
+          "qps_r2": 2609.832935189245,
+          "recall": 0.970126953125
+        }
+      },
+      "target": 0.97
+    },
+    {
+      "K": 1,
+      "dataset": "Flickr30k",
+      "methods": {
+        "GATE": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 3057,
+          "method": "GATE",
+          "qps": 3052.4467094125475,
+          "qps_r1": 3044.895971173748,
+          "qps_r2": 3059.9974476513476,
+          "recall": 0.9951171875
+        },
+        "HNSW": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 3057,
+          "method": "HNSW",
+          "qps": 3041.9057467406783,
+          "qps_r1": 3039.4400170539493,
+          "qps_r2": 3044.3714764274077,
+          "recall": 0.9951171875
+        },
+        "NSG": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 3057,
+          "method": "NSG",
+          "qps": 3116.780974590405,
+          "qps_r1": 3109.1779140688527,
+          "qps_r2": 3124.384035111958,
+          "recall": 0.9951171875
+        },
+        "Ours": {
+          "K": 1,
+          "budget": 128,
+          "dataset": "Flickr30k",
+          "experiment": "E260",
+          "hits": 3061,
+          "method": "Ours",
+          "qps": 3572.303542331817,
+          "qps_r1": 3571.005295042944,
+          "qps_r2": 3573.60178962069,
+          "recall": 0.9964192708333334
+        },
+        "Ours-B32": {
+          "K": 1,
+          "budget": 128,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 3058,
+          "method": "Ours-B32",
+          "qps": 3680.664805487112,
+          "qps_r1": 3676.003534156705,
+          "qps_r2": 3685.3260768175196,
+          "recall": 0.9954427083333334
+        },
+        "Ours-Route": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "Flickr30k",
+          "experiment": "E260",
+          "hits": 3058,
+          "method": "Ours-Route",
+          "qps": 3163.797235660204,
+          "qps_r1": 3157.917879108306,
+          "qps_r2": 3169.6765922121017,
+          "recall": 0.9954427083333334
+        },
+        "RoarGraph": {
+          "K": 1,
+          "budget": 85,
+          "dataset": "Flickr30k",
+          "experiment": "E256",
+          "hits": 3058,
+          "method": "RoarGraph",
+          "qps": 3269.0165298021666,
+          "qps_r1": 3268.2649026751565,
+          "qps_r2": 3269.7681569291763,
+          "recall": 0.9954427083333334
+        }
+      },
+      "target": 0.995
+    },
+    {
+      "K": 100,
+      "dataset": "Flickr30k",
+      "methods": {
+        "GATE": {
+          "K": 100,
+          "budget": 216,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 299541,
+          "method": "GATE",
+          "qps": 2422.1766405483263,
+          "qps_r1": 2417.728043768735,
+          "qps_r2": 2426.6252373279176,
+          "recall": 0.975068359375
+        },
+        "HNSW": {
+          "K": 100,
+          "budget": 256,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 301112,
+          "method": "HNSW",
+          "qps": 1995.0417467977422,
+          "qps_r1": 1991.5519003712054,
+          "qps_r2": 1998.5315932242793,
+          "recall": 0.9801822916666667
+        },
+        "NSG": {
+          "K": 100,
+          "budget": 216,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 299579,
+          "method": "NSG",
+          "qps": 2457.0750464868306,
+          "qps_r1": 2462.139069587749,
+          "qps_r2": 2452.011023385912,
+          "recall": 0.9751920572916667
+        },
+        "Ours": {
+          "K": 100,
+          "budget": 192,
+          "dataset": "Flickr30k",
+          "experiment": "E260",
+          "hits": 299955,
+          "method": "Ours",
+          "qps": 2573.9885076261944,
+          "qps_r1": 2575.3054005381546,
+          "qps_r2": 2572.671614714234,
+          "recall": 0.976416015625
+        },
+        "Ours-B32": {
+          "K": 100,
+          "budget": 200,
+          "dataset": "Flickr30k",
+          "experiment": "E255",
+          "hits": 299742,
+          "method": "Ours-B32",
+          "qps": 2558.302484298324,
+          "qps_r1": 2559.7586531553875,
+          "qps_r2": 2556.846315441261,
+          "recall": 0.97572265625
+        },
+        "Ours-Route": {
+          "K": 100,
+          "budget": 216,
+          "dataset": "Flickr30k",
+          "experiment": "E260",
+          "hits": 299549,
+          "method": "Ours-Route",
+          "qps": 2488.0292553082563,
+          "qps_r1": 2488.9258436762652,
+          "qps_r2": 2487.132666940247,
+          "recall": 0.9750944010416667
+        },
+        "RoarGraph": {
+          "K": 100,
+          "budget": 128,
+          "dataset": "Flickr30k",
+          "experiment": "E256",
+          "hits": 299966,
+          "method": "RoarGraph",
+          "qps": 2432.5474335017198,
+          "qps_r1": 2432.9351390682473,
+          "qps_r2": 2432.1597279351927,
+          "recall": 0.9764518229166667
+        }
+      },
+      "target": 0.975
+    },
+    {
+      "K": 1,
+      "dataset": "WebVid 2.5M",
+      "methods": {
+        "GATE": {
+          "K": 1,
+          "budget": 400,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 2627,
+          "method": "GATE",
+          "qps": 935.3783034446859,
+          "qps_r1": 939.1039317959237,
+          "qps_r2": 931.6526750934481,
+          "recall": 0.8551432291666666
+        },
+        "HNSW": {
+          "K": 1,
+          "budget": 512,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 2635,
+          "method": "HNSW",
+          "qps": 626.1366049307533,
+          "qps_r1": 624.5605172523188,
+          "qps_r2": 627.7126926091878,
+          "recall": 0.8577473958333334
+        },
+        "NSG": {
+          "K": 1,
+          "budget": 400,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 2587,
+          "method": "NSG",
+          "qps": 939.132720924885,
+          "qps_r1": 941.7180952498597,
+          "qps_r2": 936.5473465999103,
+          "recall": 0.8421223958333334
+        },
+        "Ours": {
+          "K": 1,
+          "budget": 168,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E257",
+          "hits": 2581,
+          "method": "Ours",
+          "qps": 2022.3668884056337,
+          "qps_r1": 2024.0818431695136,
+          "qps_r2": 2020.6519336417537,
+          "recall": 0.8401692708333334
+        },
+        "Ours-B32": {
+          "K": 1,
+          "budget": 216,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 2596,
+          "method": "Ours-B32",
+          "qps": 1684.044702817633,
+          "qps_r1": 1675.1822939016147,
+          "qps_r2": 1692.9071117336512,
+          "recall": 0.8450520833333334
+        },
+        "Ours-Route": {
+          "K": 1,
+          "budget": 320,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E257",
+          "hits": 2596,
+          "method": "Ours-Route",
+          "qps": 1198.550803653616,
+          "qps_r1": 1196.0724792263236,
+          "qps_r2": 1201.0291280809083,
+          "recall": 0.8450520833333334
+        },
+        "RoarGraph": {
+          "K": 1,
+          "budget": 103,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E256",
+          "hits": 2584,
+          "method": "RoarGraph",
+          "qps": 2346.577767133604,
+          "qps_r1": 2345.8935093645796,
+          "qps_r2": 2347.2620249026286,
+          "recall": 0.8411458333333334
+        }
+      },
+      "target": 0.84
+    },
+    {
+      "K": 100,
+      "dataset": "WebVid 2.5M",
+      "methods": {
+        "GATE": {
+          "K": 100,
+          "budget": 288,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 235685,
+          "method": "GATE",
+          "qps": 1250.8926870502735,
+          "qps_r1": 1250.715723803266,
+          "qps_r2": 1251.069650297281,
+          "recall": 0.7672037760416667
+        },
+        "HNSW": {
+          "K": 100,
+          "budget": 256,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 232080,
+          "method": "HNSW",
+          "qps": 1127.0665467804783,
+          "qps_r1": 1129.0519897987772,
+          "qps_r2": 1125.0811037621793,
+          "recall": 0.75546875
+        },
+        "NSG": {
+          "K": 100,
+          "budget": 288,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 234676,
+          "method": "NSG",
+          "qps": 1255.5314750006473,
+          "qps_r1": 1251.7426691559174,
+          "qps_r2": 1259.3202808453775,
+          "recall": 0.7639192708333333
+        },
+        "Ours": {
+          "K": 100,
+          "budget": 200,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E257",
+          "hits": 232070,
+          "method": "Ours",
+          "qps": 1717.9977123480712,
+          "qps_r1": 1724.7118118146595,
+          "qps_r2": 1711.283612881483,
+          "recall": 0.7554361979166667
+        },
+        "Ours-B32": {
+          "K": 100,
+          "budget": 224,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E255",
+          "hits": 232886,
+          "method": "Ours-B32",
+          "qps": 1615.958691089295,
+          "qps_r1": 1617.7957319868062,
+          "qps_r2": 1614.1216501917836,
+          "recall": 0.7580924479166666
+        },
+        "Ours-Route": {
+          "K": 100,
+          "budget": 256,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E257",
+          "hits": 232445,
+          "method": "Ours-Route",
+          "qps": 1477.6207717782847,
+          "qps_r1": 1476.9325839665225,
+          "qps_r2": 1478.308959590047,
+          "recall": 0.7566569010416667
+        },
+        "RoarGraph": {
+          "K": 100,
+          "budget": 138,
+          "dataset": "WebVid 2.5M",
+          "experiment": "E256",
+          "hits": 232780,
+          "method": "RoarGraph",
+          "qps": 1851.126862742532,
+          "qps_r1": 1849.8044853304064,
+          "qps_r2": 1852.449240154658,
+          "recall": 0.7577473958333333
+        }
+      },
+      "target": 0.755
+    },
+    {
+      "K": 1,
+      "dataset": "Yandex first10M",
+      "methods": {
+        "GATE": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 2841,
+          "method": "GATE",
+          "qps": 1889.1770866587533,
+          "qps_r1": 1887.5152815928382,
+          "qps_r2": 1890.8388917246684,
+          "recall": 0.9248046875
+        },
+        "HNSW": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 2837,
+          "method": "HNSW",
+          "qps": 1538.0100841551894,
+          "qps_r1": 1519.4215564508688,
+          "qps_r2": 1556.59861185951,
+          "recall": 0.9235026041666666
+        },
+        "NSG": {
+          "K": 1,
+          "budget": 160,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 2828,
+          "method": "NSG",
+          "qps": 1816.055358953855,
+          "qps_r1": 1815.2974323981066,
+          "qps_r2": 1816.8132855096035,
+          "recall": 0.9205729166666666
+        },
+        "Ours": {
+          "K": 1,
+          "budget": 144,
+          "dataset": "Yandex first10M",
+          "experiment": "E260",
+          "hits": 2835,
+          "method": "Ours",
+          "qps": 2075.2737194613082,
+          "qps_r1": 2082.000248014213,
+          "qps_r2": 2068.547190908403,
+          "recall": 0.9228515625
+        },
+        "Ours-B32": {
+          "K": 1,
+          "budget": 144,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 2833,
+          "method": "Ours-B32",
+          "qps": 2134.183660580181,
+          "qps_r1": 2131.32630923065,
+          "qps_r2": 2137.041011929712,
+          "recall": 0.9222005208333334
+        },
+        "Ours-Route": {
+          "K": 1,
+          "budget": 144,
+          "dataset": "Yandex first10M",
+          "experiment": "E260",
+          "hits": 2828,
+          "method": "Ours-Route",
+          "qps": 2147.6848810117435,
+          "qps_r1": 2151.091568195245,
+          "qps_r2": 2144.2781938282415,
+          "recall": 0.9205729166666666
+        },
+        "RoarGraph": {
+          "K": 1,
+          "budget": 124,
+          "dataset": "Yandex first10M",
+          "experiment": "E256",
+          "hits": 2833,
+          "method": "RoarGraph",
+          "qps": 2448.2301967467793,
+          "qps_r1": 2449.426987174188,
+          "qps_r2": 2447.0334063193704,
+          "recall": 0.9222005208333334
+        }
+      },
+      "target": 0.92
+    },
+    {
+      "K": 100,
+      "dataset": "Yandex first10M",
+      "methods": {
+        "GATE": {
+          "K": 100,
+          "budget": 240,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 277155,
+          "method": "GATE",
+          "qps": 1345.0352017430462,
+          "qps_r1": 1341.7484763695902,
+          "qps_r2": 1348.3219271165021,
+          "recall": 0.902197265625
+        },
+        "HNSW": {
+          "K": 100,
+          "budget": 256,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 277526,
+          "method": "HNSW",
+          "qps": 988.3403109026272,
+          "qps_r1": 991.5357511868073,
+          "qps_r2": 985.1448706184469,
+          "recall": 0.9034049479166667
+        },
+        "NSG": {
+          "K": 100,
+          "budget": 256,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 277891,
+          "method": "NSG",
+          "qps": 1227.1560868021234,
+          "qps_r1": 1224.9809249894126,
+          "qps_r2": 1229.3312486148338,
+          "recall": 0.9045930989583333
+        },
+        "Ours": {
+          "K": 100,
+          "budget": 240,
+          "dataset": "Yandex first10M",
+          "experiment": "E260",
+          "hits": 278071,
+          "method": "Ours",
+          "qps": 1352.772665767819,
+          "qps_r1": 1352.4219312602172,
+          "qps_r2": 1353.123400275421,
+          "recall": 0.9051790364583333
+        },
+        "Ours-B32": {
+          "K": 100,
+          "budget": 240,
+          "dataset": "Yandex first10M",
+          "experiment": "E255",
+          "hits": 277949,
+          "method": "Ours-B32",
+          "qps": 1368.596867012494,
+          "qps_r1": 1364.8825496306727,
+          "qps_r2": 1372.3111843943152,
+          "recall": 0.9047819010416667
+        },
+        "Ours-Route": {
+          "K": 100,
+          "budget": 240,
+          "dataset": "Yandex first10M",
+          "experiment": "E260",
+          "hits": 277779,
+          "method": "Ours-Route",
+          "qps": 1391.8689138036416,
+          "qps_r1": 1390.631022927303,
+          "qps_r2": 1393.10680467998,
+          "recall": 0.904228515625
+        },
+        "RoarGraph": {
+          "K": 100,
+          "budget": 256,
+          "dataset": "Yandex first10M",
+          "experiment": "E256",
+          "hits": 277260,
+          "method": "RoarGraph",
+          "qps": 1296.124471585355,
+          "qps_r1": 1280.457841039166,
+          "qps_r2": 1311.791102131544,
+          "recall": 0.9025390625
+        }
+      },
+      "target": 0.9
+    }
+  ],
+  "recall_windows_percent": {
+    "fig1_main_multimodal_k1": [
+      [
+        "COCO",
+        1,
+        97.20052083333334,
+        98.69791666666666
+      ],
+      [
+        "Flickr30k",
+        1,
+        98.5,
+        99.75
+      ],
+      [
+        "WebVid 2.5M",
+        1,
+        74.57682291666666,
+        85.90494791666666
+      ],
+      [
+        "Yandex first10M",
+        1,
+        86.42578125,
+        96.0
+      ]
+    ],
+    "fig2_main_multimodal_k100": [
+      [
+        "COCO",
+        100,
+        94.84537760416667,
+        98.19368489583333
+      ],
+      [
+        "Flickr30k",
+        100,
+        96.4404296875,
+        99.0
+      ],
+      [
+        "WebVid 2.5M",
+        100,
+        71.0888671875,
+        88.43294270833333
+      ],
+      [
+        "Yandex first10M",
+        100,
+        82.0,
+        93.81380208333333
+      ]
+    ],
+    "fig3_ablation_2x2_gate": [
+      [
+        "WebVid 2.5M",
+        1,
+        74.57682291666666,
+        85.90494791666666
+      ],
+      [
+        "WebVid 2.5M",
+        100,
+        68.0,
+        88.43294270833333
+      ],
+      [
+        "COCO",
+        1,
+        97.20052083333334,
+        98.69791666666666
+      ],
+      [
+        "COCO",
+        100,
+        93.0,
+        98.19368489583333
+      ]
+    ],
+    "fig6_hnsw_plugin": [
+      [
+        "WebVid 2.5M",
+        1,
+        73.0,
+        90.0
+      ],
+      [
+        "WebVid 2.5M",
+        100,
+        68.0,
+        90.0
+      ],
+      [
+        "COCO",
+        1,
+        97.0,
+        99.25
+      ],
+      [
+        "COCO",
+        100,
+        93.0,
+        99.0
+      ]
+    ]
+  },
+  "sources": {
+    "entry_method_exploration/20261207_e255_paper_main_baselines_v1/analysis/unified_points.csv": "69d8282a3d1ba5969fdc33510ecc1b36ee9d9a4c137700d438e265b81cea3e4f",
+    "entry_method_exploration/20261207_e256_roargraph_baseline_v1/analysis/roargraph_overhead.csv": "4a0f45f15baf271ae60eae6ad530d3187efe4fc2121cf9c3e7755be20e44dc49",
+    "entry_method_exploration/20261207_e256_roargraph_baseline_v1/analysis/roargraph_points.csv": "68234af39e8fc389a3bb3e210be9d47b9fec73b632e3a19edc8682863deaefec",
+    "entry_method_exploration/20261207_e256_roargraph_baseline_v1/analysis/roargraph_vs_e255_targets.csv": "c998e17f506e69d8038bfe156663ef884497da49b92043afe0ff08492e41deb8",
+    "entry_method_exploration/20261208_e257_core_ablations_v1/analysis/ablation_compiler_mechanism.csv": "9eeff974cb96065cb9a274a234d9b1d5c7785697b767c6b8cce9564d2bb2db46",
+    "entry_method_exploration/20261208_e257_core_ablations_v1/analysis/ablation_compiler_targets.csv": "bce9ea6c8b15a6f3bb563f48baf6d29154bae2bf998f5cb56aa458049d7cfec7",
+    "entry_method_exploration/20261208_e257_core_ablations_v1/analysis/ablation_gate_plugin_points.csv": "e904f597427e0eeb7c7c5b5eda69c7afb11efdcc6ab2a8a22d11c031c3845214",
+    "entry_method_exploration/20261208_e257_core_ablations_v1/analysis/ablation_gate_plugin_targets.csv": "fc804fab80f6231f276749373836080c8a1553624397706f68e740769c69278b",
+    "entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/analysis/auto_gated_targets_110.csv": "656c1046e10900545ee4e171ad8c25a110b0fe80ff9e7972db0f462a06f44e46",
+    "entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/analysis/offline_gate_7datasets.csv": "1349ec0ddb0eba629fc887ffc01d69c00e31d0b8b4a58b041968ee3938fa54f8",
+    "entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/analysis/overhead_7datasets.csv": "6acffc96ab647f119064bbe5428dd10c3a248664d660c018c84fa2c76ba0cd44",
+    "entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/analysis/sensitivity_B_targets.csv": "a59478d64cc298535213d383d4a472903dec163f470474f2aabe8a7c919629f1",
+    "entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/analysis/sensitivity_Ntrain_targets.csv": "939cdf1683130893e879c99f3c7f44bd34da74e58049ecf465fef7aa493f6b38",
+    "entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/analysis/stage_latency_breakdown.csv": "4232720215b0a4ec634be2c73ba4a736137d1204587440c1476a2f6ec06cb713",
+    "entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/analysis/hnsw_plugin_points.csv": "71b187828cf54bcde40192fbc96a2a9b60b0955a083f5cb1afa4e4b90af3ab20",
+    "entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/analysis/hnsw_plugin_targets.csv": "0d483cc7b9a72498ea6cbd5dd57933e08626ed94ac580b308c973f451b771c1c",
+    "entry_method_exploration/20261208_e260_paper_assets_v1/analysis/dataset_specs.csv": "c7e4bd637c07cb74781045c6e77933dc3e1eca6468466f9f91a4e2a69ef00b1e",
+    "entry_method_exploration/20261208_e260_paper_assets_v1/analysis/greedy64_multimodal_all4.csv": "8843f4988729bcc2dbff808706c3976eb94e3742f559cdce45fa34e9d6ab7c21",
+    "entry_method_exploration/20261208_e260_paper_assets_v1/analysis/greedy64_update_costs.csv": "68fea735fe67a7ce7b3fd8a9f7e57205bbccc9dc10e4bffcac13daa221c7091a"
+  }
+}

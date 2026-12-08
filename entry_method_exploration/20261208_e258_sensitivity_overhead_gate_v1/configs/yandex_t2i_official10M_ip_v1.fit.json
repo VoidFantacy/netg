@@ -1,0 +1,40 @@
+{
+  "base": {
+    "path": "/data/netg/ACSG/benches/datasets/YandexT2I_official10M_ip_v1/base.official_first10M.fvecs",
+    "format": "fvecs",
+    "n": 10000000,
+    "d": 200
+  },
+  "index": "/data/netg/ACSG/indices/yandex_t2i_official10M_ip_v1_index/acosp_nsg.json",
+  "metric_id": 0,
+  "router": {
+    "name": "hard",
+    "ids": "/data/netg/ACSG/entry_method_exploration/20260915_gate_l2_r1_r100_v1/inputs/yandex_t2i_official10M_ip_v1/gt10.ids.i32",
+    "W": "/data/netg/ACSG/entry_method_exploration/20260915_gate_l2_r1_r100_v1/models/yandex_t2i_official10M_ip_v1/gt10_hard/W.f32",
+    "graph": "/data/netg/ACSG/entry_method_exploration/20260915_gate_l2_r1_r100_v1/results/yandex_t2i_official10M_ip_v1/k100/GT10-hard.hnsw",
+    "route_order": "sorted_ids"
+  },
+  "table": "/data/netg/ACSG/entry_method_exploration/20261017_gt10_residual_comprehensive_v1/models/yandex_t2i_official10M_ip_v1/compiled/hard/tables/JOINT32.bin",
+  "cpu": 15,
+  "threads": 1,
+  "queries": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/models/yandex_t2i_official10M_ip_v1/split/fit.queries.f32",
+    "format": "raw_f32",
+    "n": 19353,
+    "d": 200
+  },
+  "eval_n": 19353,
+  "tables": {},
+  "rounds": 1,
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/data/yandex_t2i_official10M_ip_v1/fit",
+  "schedule": [
+    [
+      {
+        "K": 100,
+        "L": 200,
+        "arm": "GT10",
+        "group": "K100"
+      }
+    ]
+  ]
+}

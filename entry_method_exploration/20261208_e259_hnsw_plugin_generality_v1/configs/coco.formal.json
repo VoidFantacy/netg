@@ -1,0 +1,71 @@
+{
+  "banks": [
+    "/data/netg/ACSG/entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/models/coco/Greedy32",
+    "/data/netg/ACSG/entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/models/coco/Greedy64"
+  ],
+  "base_n": 118272,
+  "cpu": 15,
+  "d": 512,
+  "ef_grids": {
+    "1": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      80,
+      100,
+      112,
+      128,
+      144,
+      160,
+      192,
+      200,
+      224,
+      256,
+      320
+    ],
+    "100": [
+      100,
+      104,
+      112,
+      120,
+      128,
+      144,
+      160,
+      176,
+      192,
+      200,
+      208,
+      224,
+      256,
+      288,
+      320,
+      384,
+      448,
+      512,
+      640
+    ]
+  },
+  "eval_n": 3072,
+  "hnsw": "/data/netg/ACSG/entry_method_exploration/20261207_e255_paper_main_baselines_v1/indices/coco.faiss",
+  "hubs": "/data/netg/ACSG/entry_method_exploration/20261208_e257_core_ablations_v1/models/coco/gt10_hubs.i32",
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/data/coco",
+  "queries": {
+    "d": 512,
+    "format": "raw_f32",
+    "n": 10000,
+    "path": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/inputs/coco/prepared/test.f32",
+    "row_start": 0,
+    "total_n": 10000
+  },
+  "router": {
+    "W": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/W.f32",
+    "graph": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/router.hnsw",
+    "ids": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/ids.i32",
+    "name": "hard",
+    "route_order": "heap_pop"
+  },
+  "rows": "/data/netg/ACSG/entry_method_exploration/20261122_b64_formal_four_dataset_v1/configs/coco.rows.i32",
+  "threads": 1
+}

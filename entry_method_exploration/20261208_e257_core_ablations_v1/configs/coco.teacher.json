@@ -1,0 +1,28 @@
+{
+  "base": {
+    "d": 512,
+    "format": "raw_f32",
+    "n": 118272,
+    "path": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/inputs/coco/prepared/base.f32"
+  },
+  "cpu": 15,
+  "gate_router": {
+    "W": "/data/netg/ACSG/entry_method_exploration/20261110_multimodal_four_method_retest_v1/models/coco/gate_disjoint_labels_v1/W.f32",
+    "allow_build": false,
+    "gate": true,
+    "graph": "/data/netg/ACSG/entry_method_exploration/20261110_multimodal_four_method_retest_v1/models/coco/gate_disjoint_labels_v1/router.hnsw",
+    "ids": "/data/netg/ACSG/entry_method_exploration/20261110_multimodal_four_method_retest_v1/inputs/coco/gate.ids.i32",
+    "name": "gate",
+    "route_order": "heap_pop"
+  },
+  "index": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/nsg.index",
+  "metric_id": 0,
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e257_core_ablations_v1/data/coco.gate_teacher",
+  "queries": {
+    "d": 512,
+    "format": "raw_f32",
+    "n": 20096,
+    "path": "/data/netg/ACSG/entry_method_exploration/20261123_coco_b64_multibudget_training_v1/models/train/queries.f32"
+  },
+  "threads": 1
+}

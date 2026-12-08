@@ -1,6 +1,6 @@
 # ACSG 代码架构与实现契约
 
-文档接续于2026-11-23。GT10 主搜索内核按 E211 合同。E201–E253 见4.17–4.53。本文维护当前实现、输入/输出、metric、artifact及计量合同；结论见[summary](summary.md)，下一研究问题见[s-target](s-target.md)。详细历史模块合同已[归档](experiment_history/_maintenance/20261024_current_state_cleanup_v1/archive/spec.md)，原实现没有因文档整理被删除或改写。
+文档接续于2026-12-08。GT10 主搜索内核按 E211 合同。E201–E254 见4.17–4.54，E260 见4.55。本文维护当前实现、输入/输出、metric、artifact及计量合同；结论见[summary](summary.md)，下一研究问题见[s-target](s-target.md)。详细历史模块合同已[归档](experiment_history/_maintenance/20261024_current_state_cleanup_v1/archive/spec.md)，原实现没有因文档整理被删除或改写。
 
 2026-11-19存储更新：按用户“旧数据直接清除、保留简档”授权，退役数据集及早期实验的大型数据、旧模型和原始返回已按[逐项简档](experiment_history/_maintenance/20261119_obsolete_payload_prune_v1/archive_index.md)删除。当前七数据集所需输入/图/GT/画像/B32/SQ、E200–E203冻结依赖和COCO/Flickr准备后的身份/划分数据保留。下文旧实验的完整原件/重放描述属于当时交付事实；清单内旧包当前已不可直接重放，需重新下载或生成。生产API、metric、默认及当前模型内容未变。
 
@@ -420,6 +420,16 @@ E251 独立 runner 链接 E211 发布 SPAN4，冻结 E229 四集图、底库、G
 ### 4.53 E253 经典 L2 的三方法同期比较
 
 E253 [runner](entry_method_exploration/20261123_gt10_b32_mixed64_classical_v1/src/benchmark.cpp)冻结 E252 的底库、图、路由、评测身份、L 网格和两个补点表。纯 GT10 返回实际标量主搜索 Top-K，B32 与 Mixed64 使用原 E252 在线路径。三方法共用计量与 CPU15 单线程，每点两次正式批次。正式返回经 E252 逐字段对照，随后使用原冻结公开 GT 统一计分。[协议](entry_method_exploration/20261123_gt10_b32_mixed64_classical_v1/protocol.md) · [封存](entry_method_exploration/20261123_gt10_b32_mixed64_classical_v1/seal.json)。
+
+### 4.54 E254 多模态三方法同期比较
+
+E254 的[独立 runner](entry_method_exploration/20261124_gt10_b32_mixed64_multimodal_v1/src/benchmark.cpp)复用 E251 的四集查询物理行、L 网格、底库、主图、GT10 路由、B32 和 Mixed64。三臂共同使用 E211 发布的 SPAN4 主搜索，纯 GT10 直接返回其 Top-K，另两臂使用 E251 去重、原始内积精算及合并。K1/K100 独立实测，每点两遍全墙钟。核对 310 个补点测点的 E251 四字段原生包。[协议](entry_method_exploration/20261124_gt10_b32_mixed64_multimodal_v1/protocol.md) · [封存](entry_method_exploration/20261124_gt10_b32_mixed64_multimodal_v1/seal.json)。
+
+### 4.55 E260 单阶段 Greedy64 四集交付
+
+[E260 独立 runner](entry_method_exploration/20261208_e260_paper_assets_v1/src/benchmark.cpp) 在 Flickr30k 与 Yandex first10M 复用冻结 SPAN4、GT10 路由、E255 公开物理行及真 K1/K100 网格。由 E251 三档真实 K100 训练返回生成查询–L–目标遗漏事件，直接用 E257 冻结编译器从空表按每 hub 至多 64 项选择最大可行边际增益。原生表由有序 `B64.ids.i32` 和逐行 `B64.counts.i8` 组成。在线沿 E257 取三路行并集、排除主返回、按原始内积精算并合并。GT10 与原 Mixed64 复用同一计时边界。
+
+[E260 四集 CSV](entry_method_exploration/20261208_e260_paper_assets_v1/analysis/greedy64_multimodal_all4.csv) 标明 E257/E260 实测来源。[论文生成器](paper_assets_20261208/build_assets.py) 按源实验 seal 核对 CSV 后生成 PDF、PNG 和 LaTeX。计量与原生包核验见 [E260 协议](entry_method_exploration/20261208_e260_paper_assets_v1/protocol.md) 和 [封存](entry_method_exploration/20261208_e260_paper_assets_v1/seal.json)。
 
 ## 5. 指标、计时与证据
 

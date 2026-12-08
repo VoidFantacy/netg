@@ -1,0 +1,217 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{url}
+
+\newcommand{\gt}{\textsc{GT10}}
+\newcommand{\mix}{\textsc{Mixed64}}
+\newcommand{\unit}{\operatorname{unit}}
+
+\title{Query-Aware Entry Selection and Residual Completion for Multimodal Approximate Nearest Neighbor Search}
+\author{\IEEEauthorblockN{Anonymous Authors}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Graph-based approximate nearest neighbor search starts from a few entry points and maintains a pool whose width limits the vertices it can retain. We reuse the entry points to propose neighbors that the traversal may miss. \gt{} represents each entry by the directions of training queries whose exact top-ten neighbors are associated with that entry. A small router selects three entries for a shared graph search. \mix{} attaches a list of at most 64 candidate IDs to each entry, using omissions observed across several search widths during training. After traversal, the system scores candidates from the three selected lists and merges them into the answer. In a single-thread comparison on four multimodal workloads, completion increases recall in 154 of 155 matched search configurations. At Recall@100 targets of 75.5\% on WebVid and 97\% on COCO, it raises throughput by 14.9\% and 38.4\%, respectively, over \gt{} at the fastest measured settings that meet each target. We also measure throughput gains from \gt{} on two Euclidean benchmarks.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Approximate nearest neighbor search, graph search, multimodal retrieval, query routing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+On WebVid 2.5M, a graph search that starts from three query-specific entries and uses a search width of 204 retrieves 72.65\% of the exact top-100 neighbors. Scoring a short list of candidates after the search brings recall to 75.72\%. The candidates come from the same entries that launched the search. At a 75.5\% recall target, the fastest measured traversal alone uses width 256. With completion, the fastest qualifying width drops to 204.
+
+This example separates two decisions in graph search. The first is where to start. In cross-modal retrieval, vertices represent images or videos while a text embedding supplies the query. Graph edges connect base vectors, so a potential entry can be characterized by the queries that benefit from starting near it. The second decision is how to spend work after the traversal has found most of the answer. Increasing the search width gives the traversal more room to discover neighbors. If some of the remaining neighbors can be proposed from previous search behavior, directly scoring those IDs offers another way to improve recall.
+
+We use exact neighbors to inform both decisions. \gt{} learns an entry profile by tracing the top ten neighbors of each training query back to a small set of graph vertices. This lets a vertex represent a region of query space through the neighbors it is associated with. \mix{} then uses the selected entries to retrieve candidate IDs for the unfinished part of the answer. It learns these lists from the omissions of the actual three-entry search and combines evidence from multiple widths. Each list is shared across queries that select its entry, while each proposed candidate is scored by the current query.
+
+We contribute a neighbor-supervised rule for representing graph entries and a multi-width training procedure for completing their search results. We measure the two stages separately on real workloads. The completion experiments use four multimodal collections and independent searches for $K=1$ and $K=100$. Entry-selection experiments also cover Deep10M and BIGANN-SIFT10M under Euclidean distance.
+
+\section{Search Setting}
+\label{sec:setting}
+
+Let $X=\{x_1,\dots,x_n\}$ be the base vectors and $G$ a fixed proximity graph over their IDs. For a query $q$, $s(q,x)$ denotes its score in the native search metric, with higher scores preferred. We use inner product for multimodal retrieval and negative squared Euclidean distance for the Euclidean runs. The exact top-$K$ IDs under this score form $T_K(q)$. Evaluation measures the average of $|T_K(q)\cap \widehat R_K(q)|/K$ over queries.
+
+We use the Navigating Spreading-out Graph (NSG)~\cite{fu2019nsg} for the main search. A width-$L$ traversal maintains a shared pool of promising vertices and returns the best $K$ IDs it found. Let $H(q)$ be the three entry IDs chosen by \gt{} and $R_{K,L}(q)$ the result of initializing that pool with $H(q)$. Both procedures below use the existing graph and its native scores. Entry selection supplies the initial IDs. Completion runs after $R_{K,L}(q)$ has been formed.
+
+\section{GT10 Entry Selection}
+\label{sec:gt10}
+
+\subsection{Candidate entry vertices}
+
+We select a small set $\mathcal H$ of distinct base IDs using a development set of queries with exact top-100 neighbors. Spherical $k$-means groups the normalized queries. For each cluster, we visit its queries in decreasing cosine similarity to the centroid, then visit each query's neighbors in rank order. The first globally unused ID becomes the cluster's entry vertex. A scan of the development queries' neighbor lists fills any remaining slots. This gives the router a set of real graph vertices chosen from the neighborhoods of representative queries.
+
+\subsection{Profiles from the top ten neighbors}
+
+Write $\bar v=\unit(v)$ for a unit-normalized vector. For an exact neighbor $x$, we assign its mass to the entry vertices using scores $\bar x^\top\bar x_h$, for $h\in\mathcal H$. Let $w_h(x)$ denote the resulting weight. Hard assignment gives unit weight to the entry with highest score. Soft assignment uses
+\begin{equation}
+w_h(x)=
+\frac{\exp(\bar x^\top\bar x_h/\tau)}
+     {\sum_{g\in\mathcal H}\exp(\bar x^\top\bar x_g/\tau)} .
+\end{equation}
+In the soft setting used here, $\tau$ is the larger of $10^{-4}$ and the median top-two assignment score gap over the nearest neighbors of the profile-fitting queries.
+
+For each fitting query $q_i$, the contribution to entry $h$ is
+\begin{equation}
+a_{ih}=\frac{1}{10}\sum_{x\in T_{10}(q_i)} w_h(x).
+\end{equation}
+The profile for $h$ is the normalized sum of its own direction and the attributed query directions,
+\begin{equation}
+p_h=\unit\!\left(\bar x_h+\sum_i a_{ih}\bar q_i\right).
+\label{eq:profile}
+\end{equation}
+A query contributes a total mass of one. Its ten neighbors can distribute that mass across several entries, and every entry receives the directions of queries associated with its neighbors. For example, if a query's neighbors are assigned to two entries, both profiles incorporate the query in proportion to their share of the assignment.
+
+We index the profiles in a small HNSW~\cite{malkov2020hnsw} with $M=16$, construction search parameter 200, and query search parameter 10. The router uses $q^\top p_h$ and returns three IDs. The main search starts from the corresponding original vertices and scores the original base vectors. This keeps the routing geometry in Eq.~\eqref{eq:profile} separate from the score used to rank the answer.
+
+\section{Mixed64 Residual Completion}
+\label{sec:mixed}
+
+\subsection{Observe omissions of the routed search}
+
+The entries provide a set of keys for learning what the traversal leaves behind. We replay the full three-entry search on training queries with $K=100$. For every training query $q_i$ and teacher search width $\ell$, we collect
+\begin{equation}
+M_{i,\ell}=T_{100}(q_i)\setminus R_{100,\ell}(q_i).
+\end{equation}
+Each triple $(i,\ell,x)$ with $x\in M_{i,\ell}$ is an omission event. It is associated with all three entries in $H(q_i)$ because a query can retrieve $x$ through any of their lists. An ID that is missed at two widths contributes an event at each width.
+
+Using several widths exposes the table to different search budgets. It also makes repeated omissions visible in the objective. A candidate that is missing for many queries at several widths provides several opportunities for recovery. Once it appears in a selected entry's list, the event is covered regardless of which list supplied it.
+
+\subsection{Fit the ordered lists jointly}
+
+Let $P_h$ be the ordered list for entry $h$. An event $(i,\ell,x)$ is covered when $x\in\bigcup_{h\in H(q_i)}P_h$. The marginal gain of adding $x$ to the list of $h$ is
+\begin{equation}
+\Delta(h,x)=\left|
+  \{(i,\ell,x)\in\mathcal U : h\in H(q_i)\}
+\right|,
+\label{eq:marginal}
+\end{equation}
+where $\mathcal U$ contains the events that remain uncovered. At each step we choose a feasible pair $(h,x)$ with the largest positive marginal gain, append $x$ to $P_h$, and remove the events it covers from $\mathcal U$. Other lists that could supply the same $x$ receive credit only for events they can still cover.
+
+We first replay 16,000 queries at $\ell=200$ and build ordered lists with successive capacities of 8, 16, and 32. The order preserves the high-coverage IDs inserted early. We then replay an expanded training set at $\ell\in\{176,192,208\}$. Starting from the existing lists, we mark their covered events on this expanded set and continue the greedy procedure up to 64 IDs per entry. COCO and Flickr30k use 20,096 queries for this pass. WebVid and Yandex use 24,192. The result is one table per workload, shared by the online $K=1$ and $K=100$ searches.
+
+\subsection{Complete the answer}
+
+For a query with preliminary answer $R_{K,L}(q)$, we form
+\begin{equation}
+C(q)=
+\left(\bigcup_{h\in H(q)} P_h\right)\setminus R_{K,L}(q).
+\end{equation}
+We score the distinct IDs in $C(q)$ with the native metric and keep the highest-scoring $K$ IDs from the union with $R_{K,L}(q)$. The merge reuses the scores already computed for the preliminary answer. The three lists propose at most 192 IDs before duplicate removal. The table stores 32-bit IDs and a one-byte count per row, using approximately 205--206\,KiB for the entry counts in our multimodal workloads. At query time, the router, graph, and candidate table are fixed. Exact neighbor labels are used in offline fitting and evaluation.
+
+Under a shared score and tie order, an exact top-$K$ neighbor in either set survives the merge because at most $K-1$ IDs in the base precede it. Consequently, at a fixed width the number of exact neighbors recovered by the merge equals the number supplied by $C(q)$. The throughput question is whether this bounded scoring step lets a narrower traversal meet the same recall target. We measure both effects separately.
+
+\section{Evaluation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/recall-qps-k1.png}
+\caption{Recall--QPS curves for $K=1$. Each point uses the mean throughput of two wall-clock batches at one search width.}
+\label{fig:k1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/recall-qps-k100.png}
+\caption{Recall--QPS curves for $K=100$. The completion table is the same as in Fig.~\ref{fig:k1}.}
+\label{fig:k100}
+\end{figure*}
+
+\subsection{Workloads and protocol}
+
+Table~\ref{tab:data} describes the four main workloads. COCO and Flickr30k use public image and caption embeddings with query roles split by source identity. The COCO vectors are CLIP ViT-B/32 embeddings of train2017 images and their first captions~\cite{lin2014coco,cocofeatures}. Flickr30k uses the distributed image and text embedding columns~\cite{young2014flickr,flickrfeatures}. WebVid uses the CLIP features of the 2.5M text-to-video collection distributed with RoarGraph~\cite{bain2021webvid,chen2024roargraph}. Yandex uses the first 10 million indexed vectors of the public text-to-image benchmark~\cite{yandex,bigann}. We compute recall against exhaustive nearest neighbors in each base under the original inner product. Fitting and evaluation use distinct query identities. The expanded Flickr30k replay also uses 4,096 deduplicated queries from the profile-fitting split.
+
+\begin{table}[t]
+\caption{Multimodal workloads and completion training sizes. The last column counts queries in the multi-width replay.}
+\label{tab:data}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Workload & Base size & $d$ & Entries & Replay queries \\
+\midrule
+COCO & 118,272 & 512 & 815 & 20,096 \\
+Flickr30k & 31,782 & 512 & 815 & 20,096 \\
+WebVid 2.5M & 2,505,000 & 512 & 815 & 24,192 \\
+Yandex T2I & 10,000,000 & 200 & 821 & 24,192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\gt{} uses hard assignment on COCO, Flickr30k, and Yandex, and soft assignment on WebVid. Both pipelines share the same routing index, base graph, query order, and inner-product traversal. We reuse established evaluation windows of 3,072 queries per workload, running $K=1$ and $K=100$ independently. Across 155 combinations of workload, $K$, and width, each method is timed twice in full-query batches on a single pinned CPU core. We report the arithmetic mean of the two QPS observations. The timer covers routing, traversal, completion where applicable, output copying, and batch allocation and release. Preloading and warm-up precede timing, and ground-truth scoring follows it. The two repetitions return identical results for every measured point.
+
+For a recall target, we choose each method's fastest measured point whose observed recall reaches the target. We report the width and achieved recall of each point. This procedure uses only the sampled widths and allows achieved recall to exceed the target.
+
+\subsection{Entry selection on multimodal workloads}
+
+We first compare \gt{} with fixed-entry NSG in a separate measurement with the same graphs, evaluation windows, and optimized traversal. Each point uses two full-query batches on one pinned core. At $L=200$ on WebVid, \gt{} raises Recall@1 from 77.41\% to 80.50\% and throughput from 1,558 to 1,668 QPS. On Yandex at the same width, it raises Recall@100 from 88.01\% to 88.82\% and throughput from 1,380 to 1,503 QPS. These comparisons measure the contribution of the three query-selected entries before completion.
+
+\subsection{Completion on multimodal workloads}
+
+Figures~\ref{fig:k1} and~\ref{fig:k100} show the Recall--QPS curves for \gt{} and \gt{}+\mix{}. At matched $L$, completion improves recall in 154 of the 155 configurations. The 3.07-point Recall@100 gain on WebVid at $L=204$ makes that width sufficient for the 75.5\% target. The completed search runs at 1,774 QPS, compared with 1,544 QPS for the fastest qualifying traversal-only setting.
+
+Table~\ref{tab:targets} gives representative operating points for three workloads. At 97\% Recall@100 on COCO, completion brings the width down from 320 to 196 and raises throughput by 38.4\%. On Flickr30k, it reaches the 97.5\% top-100 target at width 192, with a 3.5\% throughput gain. Training on omissions from top-100 searches also benefits top-1 search. On WebVid, the 84\% Recall@1 target is met at 2,031 QPS with completion and 1,257 QPS with \gt{} alone. On Flickr30k the gain is 11.9\% at the 99.5\% Recall@1 target.
+
+\begin{table*}[t]
+\caption{Representative measured recall targets. For each method we report the fastest sampled setting reaching the target. $R$ is achieved recall. QPS gains include candidate scoring and the result merge.}
+\label{tab:targets}
+\centering
+\small
+\begin{tabular}{@{}lrr|rrr|rrr|r@{}}
+\toprule
+& & & \multicolumn{3}{c|}{\gt{}} & \multicolumn{3}{c|}{\gt{}+\mix{}} & \\
+Workload & $K$ & Target & $L$ & $R$ (\%) & QPS & $L$ & $R$ (\%) & QPS & QPS gain \\
+\midrule
+COCO & 100 & 97.0\% & 320 & 97.514 & 1,995 & 196 & 97.025 & 2,761 & 38.4\% \\
+Flickr30k & 1 & 99.5\% & 160 & 99.544 & 3,358 & 128 & 99.642 & 3,756 & 11.9\% \\
+Flickr30k & 100 & 97.5\% & 216 & 97.509 & 2,640 & 192 & 97.619 & 2,733 & 3.5\% \\
+WebVid 2.5M & 1 & 84.0\% & 320 & 84.505 & 1,257 & 176 & 84.147 & 2,031 & 61.6\% \\
+WebVid 2.5M & 100 & 75.5\% & 256 & 75.666 & 1,544 & 204 & 75.722 & 1,774 & 14.9\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The throughput gains occur when the work saved by narrowing the traversal pays for the completion step. Across the four workloads, \gt{}+\mix{} is faster at 45 of the 59 targets reached by both methods, including all 44 shared targets on COCO, Flickr30k, and WebVid. For those 45 gains, the slower completion repetition still exceeds the faster \gt{} repetition. The timing comparisons at fixed recall and the recall comparisons at fixed width therefore describe different uses of the same candidate table.
+
+\subsection{Entry selection on Euclidean data}
+
+To measure the first stage independently from completion, we compare \gt{} with the fixed-entry NSG search on Deep10M and BIGANN-SIFT10M~\cite{bigann}. On each workload, the two methods share the main search kernel and graph. We use soft assignment, 10,000 queries, and three single-thread wall-clock repetitions per point. Table~\ref{tab:euclidean} compares the fastest settings meeting the 90\% target. At the selected widths the throughput gains range from 3.2\% to 17.4\%. These runs show the benefit of query-dependent initialization with Euclidean scores, while the multimodal experiments measure the effect of reusing the entries for completion.
+
+\begin{table}[t]
+\caption{Entry selection at a 90\% recall target on Euclidean workloads. Each entry is the QPS gain of \gt{} over fixed-entry NSG, measured with the same main search kernel.}
+\label{tab:euclidean}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Workload & Recall@1 target & Recall@100 target \\
+\midrule
+Deep10M & 17.4\% & 6.2\% \\
+BIGANN-SIFT10M & 6.0\% & 3.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Work}
+
+\paragraph{Graph search and adaptive entries}
+NSG uses a sparse proximity graph and a designated entry vertex~\cite{fu2019nsg}. HNSW uses a hierarchy of graphs to reach a suitable region before searching the base layer~\cite{malkov2020hnsw}. GATE adds a small navigation graph over query-aware hub representations learned with contrastive supervision~\cite{ruan2025gate}. Our entry profiles use explicit assignments of exact neighbors to base vertices. The same vertex IDs also index the candidates used after graph traversal.
+
+\paragraph{Cross-modal graph search}
+RoarGraph constructs a projected graph from query-to-base neighbor relations to improve navigation under query--base distribution shift~\cite{chen2024roargraph}. We use query-to-base relations to learn entry profiles, then use observed omissions to train a direct scoring stage on top of an existing graph. Training the completion lists against the traversal's output ties them to the errors that the graph actually makes at the selected widths.
+
+\section{Conclusion}
+
+GT10 uses the exact neighbors of training queries to represent graph entries in query space. Mixed64 reuses the selected entries to retrieve IDs that a finite-width traversal tends to miss. A query can therefore reach a target recall through a narrower graph search followed by a small number of direct scores. The measured throughput gains on WebVid, COCO, and Flickr30k show what this combination can achieve while charging the full cost of both stages.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

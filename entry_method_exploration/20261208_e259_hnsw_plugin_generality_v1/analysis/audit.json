@@ -1,0 +1,504 @@
+{
+  "datasets": {
+    "coco": {
+      "batches": 280,
+      "native_E255_byte_parity": 30,
+      "overlapping_K_ef": [
+        [
+          1,
+          16
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          32
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          64
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          128
+        ],
+        [
+          1,
+          160
+        ],
+        [
+          1,
+          200
+        ],
+        [
+          1,
+          256
+        ],
+        [
+          1,
+          320
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          100,
+          104
+        ],
+        [
+          100,
+          112
+        ],
+        [
+          100,
+          120
+        ],
+        [
+          100,
+          128
+        ],
+        [
+          100,
+          144
+        ],
+        [
+          100,
+          160
+        ],
+        [
+          100,
+          176
+        ],
+        [
+          100,
+          192
+        ],
+        [
+          100,
+          208
+        ],
+        [
+          100,
+          224
+        ],
+        [
+          100,
+          256
+        ],
+        [
+          100,
+          288
+        ],
+        [
+          100,
+          320
+        ],
+        [
+          100,
+          384
+        ],
+        [
+          100,
+          448
+        ],
+        [
+          100,
+          512
+        ],
+        [
+          100,
+          640
+        ]
+      ],
+      "padding": [],
+      "points": 140,
+      "scalar_merge_queries": 12288,
+      "timing_wall_seconds": 361.799962329,
+      "train_events": {
+        "by_L": {
+          "176": 108998,
+          "192": 97278,
+          "208": 87523
+        },
+        "events": 293799
+      }
+    },
+    "webvid2_5m_light_v1": {
+      "batches": 312,
+      "native_E255_byte_parity": 36,
+      "overlapping_K_ef": [
+        [
+          1,
+          32
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          64
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          128
+        ],
+        [
+          1,
+          160
+        ],
+        [
+          1,
+          200
+        ],
+        [
+          1,
+          256
+        ],
+        [
+          1,
+          320
+        ],
+        [
+          1,
+          400
+        ],
+        [
+          1,
+          512
+        ],
+        [
+          1,
+          640
+        ],
+        [
+          1,
+          800
+        ],
+        [
+          1,
+          1024
+        ],
+        [
+          1,
+          1280
+        ],
+        [
+          100,
+          100
+        ],
+        [
+          100,
+          112
+        ],
+        [
+          100,
+          128
+        ],
+        [
+          100,
+          144
+        ],
+        [
+          100,
+          160
+        ],
+        [
+          100,
+          176
+        ],
+        [
+          100,
+          192
+        ],
+        [
+          100,
+          208
+        ],
+        [
+          100,
+          224
+        ],
+        [
+          100,
+          256
+        ],
+        [
+          100,
+          288
+        ],
+        [
+          100,
+          320
+        ],
+        [
+          100,
+          384
+        ],
+        [
+          100,
+          448
+        ],
+        [
+          100,
+          512
+        ],
+        [
+          100,
+          640
+        ],
+        [
+          100,
+          768
+        ],
+        [
+          100,
+          896
+        ],
+        [
+          100,
+          1024
+        ],
+        [
+          100,
+          1280
+        ]
+      ],
+      "padding": [],
+      "points": 156,
+      "scalar_merge_queries": 12288,
+      "timing_wall_seconds": 1175.4213497550004,
+      "train_events": {
+        "by_L": {
+          "176": 693619,
+          "192": 663874,
+          "208": 637359
+        },
+        "events": 1994852
+      }
+    }
+  },
+  "gt": {
+    "coco": {
+      "dtype": "<i8",
+      "expected_sha256": "4baa981aa6a3ee0443bfdcb4b388472f0d99b8ad304050ddd88d1f2e3b65b64d",
+      "format": "raw_i64",
+      "k": 100,
+      "n": 10000,
+      "path": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/models/coco/eval_gt/test.gt100.i64",
+      "width": 100
+    },
+    "webvid2_5m_light_v1": {
+      "dtype": "<i4",
+      "expected_sha256": "1e55041056ef61d4192e01064fed0311cf8d831b6a8d6e5225b9514ace801022",
+      "format": "ivecs",
+      "k": 100,
+      "n": 10000,
+      "path": "/data/netg/ACSG/benches/datasets/WebVid2.5M_light_v1/gt.test.public10K.ip.top100.ivecs",
+      "row_start": 0,
+      "total_n": 10000,
+      "width": 100
+    }
+  },
+  "outcome": {
+    "best": {
+      "K": 1,
+      "dataset": "WebVid 2.5M",
+      "efSearch": 512,
+      "hits": 2776,
+      "method": "HNSW+GT10+Greedy64",
+      "metric": "raw-IP",
+      "qps_mean": 621.1565641168904,
+      "qps_r1": 622.7461399192011,
+      "qps_r2": 619.5669883145796,
+      "recall": 0.9036458333333334,
+      "slow_rep_vs_HNSW_GT10_fast_rep": 1.8933796640794391,
+      "slow_rep_vs_HNSW_fast_rep": 2.362491997025279,
+      "speedup_vs_HNSW": 2.375196385395885,
+      "speedup_vs_HNSW_GT10": 1.9005444807550402,
+      "status": "reached",
+      "target_hits": 2765,
+      "target_recall": 0.9
+    },
+    "by_dataset": {
+      "COCO": 13,
+      "WebVid 2.5M": 25
+    },
+    "native_E255_byte_parity": 66,
+    "residual_win_targets": 38,
+    "residual_win_vs_GT10_targets": 38,
+    "scalar_merge_queries": 24576,
+    "targets": 38
+  },
+  "public_GT_after_timing": true,
+  "status": "PASS_E259_SCORING",
+  "target_summary": {
+    "COCO|100|HNSW+GT10": {
+      "common_with_GT10": 8,
+      "mean_faster_than_GT10": 0,
+      "mean_faster_than_native": 1,
+      "reached": 8,
+      "robust_faster_than_GT10": 0,
+      "robust_faster_than_native": 1,
+      "same_ef_recall_losses": 6,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 13,
+      "targets": 8
+    },
+    "COCO|100|HNSW+GT10+Greedy32": {
+      "common_with_GT10": 8,
+      "mean_faster_than_GT10": 8,
+      "mean_faster_than_native": 8,
+      "reached": 8,
+      "robust_faster_than_GT10": 8,
+      "robust_faster_than_native": 8,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 19,
+      "targets": 8
+    },
+    "COCO|100|HNSW+GT10+Greedy64": {
+      "common_with_GT10": 8,
+      "mean_faster_than_GT10": 8,
+      "mean_faster_than_native": 8,
+      "reached": 8,
+      "robust_faster_than_GT10": 8,
+      "robust_faster_than_native": 8,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 19,
+      "targets": 8
+    },
+    "COCO|1|HNSW+GT10": {
+      "common_with_GT10": 5,
+      "mean_faster_than_GT10": 0,
+      "mean_faster_than_native": 2,
+      "reached": 5,
+      "robust_faster_than_GT10": 0,
+      "robust_faster_than_native": 2,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 16,
+      "targets": 5
+    },
+    "COCO|1|HNSW+GT10+Greedy32": {
+      "common_with_GT10": 5,
+      "mean_faster_than_GT10": 5,
+      "mean_faster_than_native": 5,
+      "reached": 5,
+      "robust_faster_than_GT10": 5,
+      "robust_faster_than_native": 5,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 16,
+      "targets": 5
+    },
+    "COCO|1|HNSW+GT10+Greedy64": {
+      "common_with_GT10": 5,
+      "mean_faster_than_GT10": 5,
+      "mean_faster_than_native": 5,
+      "reached": 5,
+      "robust_faster_than_GT10": 5,
+      "robust_faster_than_native": 5,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 16,
+      "targets": 5
+    },
+    "WebVid 2.5M|100|HNSW+GT10": {
+      "common_with_GT10": 17,
+      "mean_faster_than_GT10": 0,
+      "mean_faster_than_native": 16,
+      "reached": 17,
+      "robust_faster_than_GT10": 0,
+      "robust_faster_than_native": 13,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 21,
+      "targets": 17
+    },
+    "WebVid 2.5M|100|HNSW+GT10+Greedy32": {
+      "common_with_GT10": 17,
+      "mean_faster_than_GT10": 17,
+      "mean_faster_than_native": 17,
+      "reached": 17,
+      "robust_faster_than_GT10": 17,
+      "robust_faster_than_native": 17,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 21,
+      "targets": 17
+    },
+    "WebVid 2.5M|100|HNSW+GT10+Greedy64": {
+      "common_with_GT10": 17,
+      "mean_faster_than_GT10": 17,
+      "mean_faster_than_native": 17,
+      "reached": 17,
+      "robust_faster_than_GT10": 17,
+      "robust_faster_than_native": 17,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 21,
+      "targets": 17
+    },
+    "WebVid 2.5M|1|HNSW+GT10": {
+      "common_with_GT10": 8,
+      "mean_faster_than_GT10": 0,
+      "mean_faster_than_native": 8,
+      "reached": 8,
+      "robust_faster_than_GT10": 0,
+      "robust_faster_than_native": 8,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 18,
+      "targets": 8
+    },
+    "WebVid 2.5M|1|HNSW+GT10+Greedy32": {
+      "common_with_GT10": 8,
+      "mean_faster_than_GT10": 8,
+      "mean_faster_than_native": 8,
+      "reached": 8,
+      "robust_faster_than_GT10": 8,
+      "robust_faster_than_native": 8,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 18,
+      "targets": 8
+    },
+    "WebVid 2.5M|1|HNSW+GT10+Greedy64": {
+      "common_with_GT10": 8,
+      "mean_faster_than_GT10": 8,
+      "mean_faster_than_native": 8,
+      "reached": 8,
+      "robust_faster_than_GT10": 8,
+      "robust_faster_than_native": 8,
+      "same_ef_recall_losses": 0,
+      "same_ef_recall_ties": 0,
+      "same_ef_recall_wins": 18,
+      "targets": 8
+    }
+  }
+}
