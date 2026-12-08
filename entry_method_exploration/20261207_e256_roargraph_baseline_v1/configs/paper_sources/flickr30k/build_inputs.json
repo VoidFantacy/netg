@@ -1,0 +1,65 @@
+{
+  "dataset": "flickr30k",
+  "base": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/inputs/flickr30k/prepared/base.f32",
+    "format": "raw_f32",
+    "n": 31782,
+    "d": 512
+  },
+  "train_source": "/data/netg/ACSG/entry_method_exploration/20261123_b64_four_dataset_retest_v1",
+  "source_files": [
+    "models/flickr30k/train.f32",
+    "models/flickr30k/train.gt.i32",
+    "models/flickr30k/roles.json"
+  ],
+  "train_roles": {
+    "original": 16000,
+    "extra": 4096,
+    "n": 20096,
+    "source": "prepared profile role, exact group and query overlap checked",
+    "levels": [
+      176,
+      192,
+      208
+    ],
+    "events": {
+      "176": {
+        "events": 69681,
+        "B32_covered": 32173
+      },
+      "192": {
+        "events": 60492,
+        "B32_covered": 31158
+      },
+      "208": {
+        "events": 53029,
+        "B32_covered": 28834
+      }
+    },
+    "offline_seconds": 25.091803750001418
+  },
+  "n": 31782,
+  "d": 512,
+  "train_queries": 20096,
+  "training_topk": 100,
+  "formal_rows_path": "/data/netg/ACSG/entry_method_exploration/20261122_b64_formal_four_dataset_v1/configs/flickr30k.rows.i32",
+  "formal_rows_sha256": "08da22ccc26914d8f29ed6fd54fc388b6b80be608c7e1f90e8b37ea65628cca2",
+  "formal_queries_sha256": "1cd31c5f58f38e0f0d4f78145f71b23d9a189157df57cd23f7138d62314ec600",
+  "unique_training_vectors": 20096,
+  "exact_eval_train_overlap": 0,
+  "converted": {
+    "base.fbin": {
+      "bytes": 65089544,
+      "sha256": "607aa5033f2a89f474afb62d60a528145947f086052c3dfef3f253d13bb2673c"
+    },
+    "train.fbin": {
+      "bytes": 41156616,
+      "sha256": "e8bac22aadbbd596cb0f084c74b6e068e5eb1344824dec367121823eb6d46542"
+    },
+    "train.gt.bin": {
+      "bytes": 8038408,
+      "sha256": "2a964403e4267402ac8775efa9cfd0f1b7577a64f36cd8782a9769abdec4a699"
+    }
+  },
+  "prepare_seconds": 0.31837120700038213
+}

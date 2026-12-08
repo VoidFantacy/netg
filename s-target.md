@@ -1,6 +1,8 @@
 # ACSG 后续研究边界
 
-E254 已补齐多模态四集的纯 GT10 强对照。论文用纯 GT10 与 GT10+Mixed64 的双曲线呈现补点模块的增量。构表说明保留实测版本的两阶段过程：以每行至多 32 项的有序表为起点，按扩充训练集的实测漏点联合覆盖续填至 64。写作按每种方法实际达标 L、召回和完整 QPS 给出 COCO、Flickr30k、WebVid 正结果与 Yandex 边界，同 L 的召回提升和达标吞吐分别解释。[E254 双曲线和门槛表](entry_method_exploration/20261124_gt10_b32_mixed64_multimodal_v1/report.md)。
+论文材料以 [v2 索引](paper_assets_20261208_v2/README.md) 为准。主表按各数据集与 K 的冻结召回门槛选取最快实测达标点。主图在启用补点的场景绘制 Ours 的完整实测 L 前沿，其余曲线采用固定门槛的实测达标点。启用 SRC 的三集采用完整训练 Greedy64；Yandex、LAION 和三套经典 L2 保留纯 GT10。开关诊断保留 fit-only 证据，后续若扩大适用范围，需在新的独立查询窗复验完整 Recall–QPS。
+
+E254 已补齐多模态四集的纯 GT10 强对照。当时的论文草稿以纯 GT10 与 GT10+Mixed64 的双曲线呈现补点模块的增量。构表说明保留实测版本的两阶段过程：以每行至多 32 项的有序表为起点，按扩充训练集的实测漏点联合覆盖续填至 64。写作按每种方法实际达标 L、召回和完整 QPS 给出 COCO、Flickr30k、WebVid 正结果与 Yandex 边界，同 L 的召回提升和达标吞吐分别解释。[E254 双曲线和门槛表](entry_method_exploration/20261124_gt10_b32_mixed64_multimodal_v1/report.md)。
 
 当前新 B64 的研究主线为复用原 B32 前缀，扩大真实漏点监督，提高同 L 的候选质量，再用实测挑达标的 L。WebVid K100 三窗、COCO K100 与 WebVid K1 已分别形成实测正证据。WebVid 同样本最佳单 L176 与多档在 75.5% 达标使用同 L，COCO 97% 的二次复测同样如此。同样本对比未建立混合相对强单档的可重复额外收益。涉及多档监督与扩充训练的论点时，引用同容量的同样本单档对照或样本规模对照。四集同期 E251 将速度证据最明确的区间定位于 WebVid K1/K100 和 COCO K100。Flickr30k K100 有相对 B32 的局部条件，Yandex 复用 B32 对照。按数据集、实际 K 和召回门槛选择，完整时间与原生返回并重。 [四集复测](experiment_history/251_b64_four_dataset_retest_v1.md) · [逐轮记录](entry_method_exploration/20261123_b64_until1300/progress.md)
 

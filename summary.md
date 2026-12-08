@@ -1,5 +1,9 @@
 # ACSG 当前结论
 
+终版论文使用 E255–E261 的封存结果，共八幅图与六张 LaTeX 表。论文中的 Ours 按训练内校准开关选择是否补点。WebVid 2.5M、COCO、Flickr30k 启用后用完整合法训练集重编 Greedy64，其余五集使用 GT10 路由。适用场景按实际达标参数、Recall@1/100 和完整单线程 QPS 查表。[终版论文素材](paper_assets_20261208_v2/README.md)
+
+[E261_laion2m_authoritative_v1](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/report.md) 完成 LAION-2M raw-IP 的七臂主比较及编表、跨路由、跨索引消融。真 K1/K100 共 664 点、1328 个 CPU15 单线程完整批次。校准选择 hard，fit-only 自动开关 DISABLE。完整 Greedy64 对纯 GT10 在 13/36 个共同门槛均值更快，慢遍仍快 13 个。GATE 与 HNSW 插件分别在 8/36、14/37 个共同门槛领先各自纯路由。[门槛 CSV](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/analysis/laion2m_main_targets.csv)。
+
 [E260_paper_assets_v1](entry_method_exploration/20261208_e260_paper_assets_v1/report.md) 补齐 Flickr30k 与 Yandex first10M 的完整训练单阶段 Greedy64。新增 207 点、414 批 CPU15 单线程完整计时，138 个控制点与 E255 原生返回逐字节一致。四集主方法统一为单阶段贪心，半近似比对应训练漏点覆盖。Flickr30k 对纯 GT10 更快 12/12（慢遍仍快 12），对 Mixed64 更快 9/12（慢遍仍快 7）；Yandex first10M 对纯 GT10 更快 1/15（慢遍仍快 1），对 Mixed64 更快 8/15（慢遍仍快 3）。[六套英文论文图与六张 LaTeX 表](paper_assets_20261208/MANIFEST.md)。
 
 [E259_hnsw_plugin_generality_v1](entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/report.md) 完成 COCO、WebVid 2.5M 的冻结 HNSW 四臂对照。真 K1/K100 共 296 点、592 批 CPU15 单线程。原生返回与 E255 的 66 个交叠点逐字一致，索引全文件 SHA-256 保持一致。Greedy32 和 Greedy64 各自在 38/38 个固定门槛慢遍快于原生 HNSW 及纯 HNSW+GT10 的快遍（WebVid 25、COCO 13）。最高均值达标比 2.375×。[逐门槛 CSV](entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/analysis/hnsw_plugin_targets.csv)

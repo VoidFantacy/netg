@@ -1,6 +1,6 @@
 # ACSG 代码架构与实现契约
 
-文档接续于2026-12-08。GT10 主搜索内核按 E211 合同。E201–E254 见4.17–4.54，E260 见4.55。本文维护当前实现、输入/输出、metric、artifact及计量合同；结论见[summary](summary.md)，下一研究问题见[s-target](s-target.md)。详细历史模块合同已[归档](experiment_history/_maintenance/20261024_current_state_cleanup_v1/archive/spec.md)，原实现没有因文档整理被删除或改写。
+文档接续于2026-12-08。GT10 主搜索内核按 E211 合同。E201–E254 见4.17–4.54，E260–E261 及终版论文生成见4.55–4.57。本文维护当前实现、输入/输出、metric、artifact及计量合同；结论见[summary](summary.md)，下一研究问题见[s-target](s-target.md)。详细历史模块合同已[归档](experiment_history/_maintenance/20261024_current_state_cleanup_v1/archive/spec.md)，原实现没有因文档整理被删除或改写。
 
 2026-11-19存储更新：按用户“旧数据直接清除、保留简档”授权，退役数据集及早期实验的大型数据、旧模型和原始返回已按[逐项简档](experiment_history/_maintenance/20261119_obsolete_payload_prune_v1/archive_index.md)删除。当前七数据集所需输入/图/GT/画像/B32/SQ、E200–E203冻结依赖和COCO/Flickr准备后的身份/划分数据保留。下文旧实验的完整原件/重放描述属于当时交付事实；清单内旧包当前已不可直接重放，需重新下载或生成。生产API、metric、默认及当前模型内容未变。
 
@@ -61,7 +61,7 @@ E99共享NSG预取和候选复制优化的合同见[详细卡片](experiment_his
 
 真实base/query/GT、图、W、ID及角色路径以[E183配置](entry_method_exploration/20261017_gt10_residual_comprehensive_v1/configs/)和[dataset catalogue](entry_method_exploration/20261017_gt10_residual_comprehensive_v1/reviews/dataset_catalogue.json)为准，文件名不是身份。Deep/SIFT/GIST已完成接入，旧“未接入/不属正式协议”仅是历史时点。L2不强行归一化成IP；Web源近单位范数也不等于额外归一化；Yandex保持原IP，GT须对应first-10M库。
 
-训练/验证/测试角色不混用。E183五集残差fit可共享原画像fit前16K；COCO/Flickr残差角色独立，须分别披露。已曝光公共测试不是新盲确认。LAION是历史迁移控制：其公共query与Web来源重合，不算独立第三query workload；其原始大数据及旧产物已于2026-11-19按授权清理，保留简档、原配置与报告，重放需重新下载/构建。旧泛化SIFT10M/Yandex目录也已退役，当前SIFT仍采用E97的BigANN输入，Yandex仍采用official first10M。
+训练/验证/测试角色不混用。E183五集残差fit可共享原画像fit前16K；COCO/Flickr残差角色独立，须分别披露。已曝光公共测试不是新盲确认。旧 LAION10M 是历史迁移控制：其公共query与Web来源重合，不算独立第三query workload；其原始大数据及旧产物已于2026-11-19按授权清理，保留简档、原配置与报告，重放需重新下载/构建。旧泛化SIFT10M/Yandex目录也已退役，当前SIFT仍采用E97的BigANN输入，Yandex仍采用official first10M。
 
 ## 4. 残差补全合同
 
@@ -430,6 +430,16 @@ E254 的[独立 runner](entry_method_exploration/20261124_gt10_b32_mixed64_multi
 [E260 独立 runner](entry_method_exploration/20261208_e260_paper_assets_v1/src/benchmark.cpp) 在 Flickr30k 与 Yandex first10M 复用冻结 SPAN4、GT10 路由、E255 公开物理行及真 K1/K100 网格。由 E251 三档真实 K100 训练返回生成查询–L–目标遗漏事件，直接用 E257 冻结编译器从空表按每 hub 至多 64 项选择最大可行边际增益。原生表由有序 `B64.ids.i32` 和逐行 `B64.counts.i8` 组成。在线沿 E257 取三路行并集、排除主返回、按原始内积精算并合并。GT10 与原 Mixed64 复用同一计时边界。
 
 [E260 四集 CSV](entry_method_exploration/20261208_e260_paper_assets_v1/analysis/greedy64_multimodal_all4.csv) 标明 E257/E260 实测来源。[论文生成器](paper_assets_20261208/build_assets.py) 按源实验 seal 核对 CSV 后生成 PDF、PNG 和 LaTeX。计量与原生包核验见 [E260 协议](entry_method_exploration/20261208_e260_paper_assets_v1/protocol.md) 和 [封存](entry_method_exploration/20261208_e260_paper_assets_v1/seal.json)。
+
+### 4.56 E261 LAION-2M 独立跨模态评测
+
+[E261](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/protocol.md) 使用官方 LAION-400M 图像分片 0/1 的 2,000,000×512 原值转 float32 底库，文本分片 2 独立构造训练和测试。GT100 为分块 Faiss IndexFlatIP，输入、物理行和哈希见[数据清单](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/configs/paper_sources/data_manifest.json)。图和各路由、表与该底库绑定。
+
+[NSG runner](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/src/nsg.cpp) 使用 WebVid 参数重建的冻结 NSG 与 E211 SPAN4。GATE 用 E97 训练和路由接口，线上将归一化查询送入小图，原值送主图。GT10 H815 仅用 fit 拟合、校准选择画像；GT10、GATE 和 [HNSW layer-0](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/src/hnsw.cpp) 各自收集 L/ef 176/192/208 真实 K100 漏点，复用 E257 单阶段编译器。RoarGraph 复用 E256 官方构建/搜索程序。正式真 K1/K100 的完整 CPU15 单线程计量及 fit-only 开关见[封存](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/seal.json)。
+
+### 4.57 终版论文素材生成
+
+[v2 生成器](paper_assets_20261208_v2/build_assets_v2.py) 从 E255–E261 封存的分析 CSV 与构建元数据生成 PDF、PNG 和 LaTeX。发布版用原 seal 核对 RoarGraph 与 LAION 元数据副本，并依据 E261 formal freeze 关联已核字节数的路由文件身份。复绘仅需轻量证据。复跑检索、训练和建图仍需冻结实验指定的外部输入及运行环境。[终版素材说明](paper_assets_20261208_v2/README.md)
 
 ## 5. 指标、计时与证据
 

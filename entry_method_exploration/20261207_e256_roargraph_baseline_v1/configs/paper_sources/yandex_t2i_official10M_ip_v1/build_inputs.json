@@ -1,0 +1,65 @@
+{
+  "dataset": "yandex_t2i_official10M_ip_v1",
+  "base": {
+    "path": "/data/netg/ACSG/benches/datasets/YandexT2I_official10M_ip_v1/base.official_first10M.fvecs",
+    "format": "fvecs",
+    "n": 10000000,
+    "d": 200
+  },
+  "train_source": "/data/netg/ACSG/entry_method_exploration/20261123_b64_four_dataset_retest_v1",
+  "source_files": [
+    "models/yandex_t2i_official10M_ip_v1/train.f32",
+    "models/yandex_t2i_official10M_ip_v1/train.gt.i32",
+    "models/yandex_t2i_official10M_ip_v1/roles.json"
+  ],
+  "train_roles": {
+    "original": 16000,
+    "extra": 8192,
+    "n": 24192,
+    "source": "official router_train, full fit/validation/public excluded by exact bytes",
+    "levels": [
+      176,
+      192,
+      208
+    ],
+    "events": {
+      "176": {
+        "events": 299667,
+        "B32_covered": 29894
+      },
+      "192": {
+        "events": 278364,
+        "B32_covered": 29817
+      },
+      "208": {
+        "events": 260160,
+        "B32_covered": 28738
+      }
+    },
+    "offline_seconds": 108.74702877500022
+  },
+  "n": 10000000,
+  "d": 200,
+  "train_queries": 24192,
+  "training_topk": 100,
+  "formal_rows_path": "/data/netg/ACSG/entry_method_exploration/20261122_b64_formal_four_dataset_v1/configs/yandex_t2i_official10M_ip_v1.rows.i32",
+  "formal_rows_sha256": "08da22ccc26914d8f29ed6fd54fc388b6b80be608c7e1f90e8b37ea65628cca2",
+  "formal_queries_sha256": "71383e45cc2eeb87fecbe987383aabe0356a7736faf19ab6bf5c9ddb36136845",
+  "unique_training_vectors": 24192,
+  "exact_eval_train_overlap": 0,
+  "converted": {
+    "base.fbin": {
+      "bytes": 8000000008,
+      "sha256": "b4f3cbdff1dbba0971fb2e1af7bc2a377e9597cfa349c1a141b1066e10df84f6"
+    },
+    "train.fbin": {
+      "bytes": 19353608,
+      "sha256": "460b1bb93fa0f0aa2a1e300d049340015bc597c4bd984d288618fe9754c27e88"
+    },
+    "train.gt.bin": {
+      "bytes": 9676808,
+      "sha256": "03a5c17140d40a84bbe10d86f5cc4f0ec313da5154fa82fcbc01d6121fb606ef"
+    }
+  },
+  "prepare_seconds": 9.239695575999576
+}

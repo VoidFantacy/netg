@@ -1,0 +1,144 @@
+{
+  "base": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/data/base.fbin",
+    "format": "fbin",
+    "d": 512,
+    "n": 2000000,
+    "row_start": 0,
+    "total_n": 2000000
+  },
+  "index": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/indices/acosp_nsg.json",
+  "metric_id": 0,
+  "cpu": 15,
+  "threads": 1,
+  "dataset": "laion2m",
+  "queries": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/data/train.fbin",
+    "format": "fbin",
+    "d": 512,
+    "n": 4839,
+    "row_start": 19353,
+    "total_n": 24192
+  },
+  "eval_n": 4839,
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/results/cal_gate",
+  "routes": {
+    "selected": {
+      "router": {
+        "name": "hard",
+        "ids": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/ids.i32",
+        "W": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.W.f32",
+        "graph": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.micro.hnsw",
+        "gate": false,
+        "route_order": "sorted_ids",
+        "base_n": 2000000,
+        "d": 512,
+        "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.lookup.bin"
+      },
+      "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.lookup.bin"
+    }
+  },
+  "schedule": [
+    [
+      {
+        "K": 100,
+        "L": 204,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 206,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 208,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 212,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 216,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 224,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 232,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 248,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 272,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 200,
+        "arm": "Fit-Greedy64",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 192,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 200,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      },
+      {
+        "K": 100,
+        "L": 202,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "cal"
+      }
+    ]
+  ],
+  "rounds": 2,
+  "tables": {
+    "Fit-Greedy64": {
+      "path": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/tables/Fit-Greedy64",
+      "B": 64,
+      "route": "selected"
+    }
+  }
+}

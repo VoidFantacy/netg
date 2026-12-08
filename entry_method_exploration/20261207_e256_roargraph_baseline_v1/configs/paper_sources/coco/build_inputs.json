@@ -1,0 +1,52 @@
+{
+  "dataset": "coco",
+  "base": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261016_m5_multimodal_transfer_v1/inputs/coco/prepared/base.f32",
+    "format": "raw_f32",
+    "n": 118272,
+    "d": 512
+  },
+  "train_source": "/data/netg/ACSG/entry_method_exploration/20261123_coco_b64_multibudget_training_v1",
+  "source_files": [
+    "models/train/queries.f32",
+    "models/train/gt.i32",
+    "models/train/roles.json"
+  ],
+  "train_roles": {
+    "original": 16000,
+    "extra": 4096,
+    "n": 20096,
+    "need": 3072,
+    "identity": "source group and exact query bytes",
+    "excluded": [
+      "profile",
+      "qgt",
+      "residual",
+      "E229 confirmation"
+    ]
+  },
+  "n": 118272,
+  "d": 512,
+  "train_queries": 20096,
+  "training_topk": 100,
+  "formal_rows_path": "/data/netg/ACSG/entry_method_exploration/20261122_b64_formal_four_dataset_v1/configs/coco.rows.i32",
+  "formal_rows_sha256": "c46df03df765e1274668fc8825ff19541755b82eb72f05623e16c800d9a75a06",
+  "formal_queries_sha256": "42898d11894e660febdb10fc0d849097960d0b0f5bb5060fde50de59a8712c1a",
+  "unique_training_vectors": 20096,
+  "exact_eval_train_overlap": 0,
+  "converted": {
+    "base.fbin": {
+      "bytes": 242221064,
+      "sha256": "aab87c2e91c52e8cd0f8b64c7d1e0ecbac65357b844bc2f0cda63ef4a69aecce"
+    },
+    "train.fbin": {
+      "bytes": 41156616,
+      "sha256": "76405827f7839b06733bcb2d5ee849d4c0619a85a6431dcc439d300af22e03e4"
+    },
+    "train.gt.bin": {
+      "bytes": 8038408,
+      "sha256": "573a2a0924ded64350c84438d80c2a3aef1f0867c1de619ccbfa47ddfa23b323"
+    }
+  },
+  "prepare_seconds": 0.5563055820002774
+}

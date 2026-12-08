@@ -1,5 +1,9 @@
 # ACSG 实验与研究索引
 
+[E255–E261 终版论文素材和复绘入口](paper_assets_20261208_v2/README.md)。
+
+2026-12-08 完成 [E261_laion2m_authoritative_v1](experiment_history/261_laion2m_authoritative_v1.md)。官方 LAION-400M 的 2M×512 图像库与 3,072 条独立文本查询，真 K1/K100 共 664 点、1328 批。[报告与 CSV](entry_method_exploration/20261208_e261_laion2m_authoritative_v1/report.md)。
+
 2026-12-08 完成 [E260_paper_assets_v1](entry_method_exploration/20261208_e260_paper_assets_v1/experiment_history.md)。Flickr30k 与 Yandex first10M 补测 207 点、414 批，四多模态汇总 465 个三臂测点。[报告](entry_method_exploration/20261208_e260_paper_assets_v1/report.md) · [论文素材](paper_assets_20261208/MANIFEST.md)。
 
 2026-12-08 完成 [E259_hnsw_plugin_generality_v1](entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/experiment_history.md)。COCO 与 WebVid 2.5M 冻结 HNSW layer-0 插件，真 K1/K100 四臂 296 点、592 批。零改边，按 E255 的 38 个召回门槛比较同期完整 QPS。[报告与 CSV](entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/report.md)。
@@ -8,9 +12,9 @@
 
 2026-12-08 完成 [E257_core_ablations_v1](entry_method_exploration/20261208_e257_core_ablations_v1/experiment_history.md)。WebVid 2.5M、COCO 真 K1/K100，774 点、1548 批。编表目标、监督档位、B32 前缀与 GATE 插件均有同期对照。[报告与 CSV](entry_method_exploration/20261208_e257_core_ablations_v1/report.md)。
 
-2026-12-07 完成 [E256_roargraph_baseline_v1](entry_method_exploration/20261207_e256_roargraph_baseline_v1/report.md)。4 集（含 Yandex first10M） 真 K1/K100、381 点、762 个 CPU15 单线程完整批次。Mixed64 在与 RoarGraph 共同达标的 64 个 E255 门槛中快 20 个。七方法固定门槛、离线成本和英文图见报告。
+2026-12-07 完成 [E256_roargraph_baseline_v1](experiment_history/256_roargraph_baseline_v1.md)。4 集（含 Yandex first10M） 真 K1/K100、381 点、762 个 CPU15 单线程完整批次。Mixed64 在与 RoarGraph 共同达标的 64 个 E255 门槛中快 20 个。七方法固定门槛、离线成本和英文图见报告。
 
-2026-12-07 完成 [E255_paper_main_baselines_v1](entry_method_exploration/20261207_e255_paper_main_baselines_v1/report.md)。新测 1,296 点、2,592 批，并入 E253 同网格的 288 点。总表、离线成本和英文论文图见实验报告。
+2026-12-07 完成 [E255_paper_main_baselines_v1](experiment_history/255_paper_main_baselines_v1.md)。新测 1,296 点、2,592 批，并入 E253 同网格的 288 点。总表、离线成本和英文论文图见实验报告。
 
 2026-11-24 完成 [E254 四套多模态 GT10、GT10+B32 与 Mixed64 同期比较](experiment_history/254_gt10_b32_mixed64_multimodal_v1.md)。真 K1/K100、465 点、930 批。新 B64 相对纯 GT10 在 59 个共同召回门槛中快 45 个，慢遍仍快 45 个。
 

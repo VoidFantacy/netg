@@ -1,5 +1,13 @@
 # ACSG 详细实验与研究记录
 
+- [E261 LAION-2M 独立跨模态评测](261_laion2m_authoritative_v1.md)
+- [E260 四集完整训练 Greedy64](../entry_method_exploration/20261208_e260_paper_assets_v1/experiment_history.md)
+- [E259 冻结 HNSW 插件验证](../entry_method_exploration/20261208_e259_hnsw_plugin_generality_v1/experiment_history.md)
+- [E258 敏感性、分段开销与开关](../entry_method_exploration/20261208_e258_sensitivity_overhead_gate_v1/experiment_history.md)
+- [E257 编表与跨路由消融](../entry_method_exploration/20261208_e257_core_ablations_v1/experiment_history.md)
+- [E256 RoarGraph 跨模态基线](256_roargraph_baseline_v1.md)
+- [E255 七集六方法论文基线](255_paper_main_baselines_v1.md)
+
 [E251 四集 B32、老 B64 与 Mixed64 复测](251_b64_four_dataset_retest_v1.md)于 2026-11-23 完成，真 K1/K100、465 点、930 批。
 
 [E250 COCO 97% 同期复测](250_coco_b64_target_retest_v1.md)于 2026-11-23 完成，40 点、80 批。

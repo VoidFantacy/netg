@@ -1,0 +1,75 @@
+{
+  "base": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/data/base.fbin",
+    "format": "fbin",
+    "d": 512,
+    "n": 2000000,
+    "row_start": 0,
+    "total_n": 2000000
+  },
+  "index": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/indices/acosp_nsg.json",
+  "metric_id": 0,
+  "cpu": 15,
+  "threads": 1,
+  "dataset": "laion2m",
+  "queries": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/data/train.fbin",
+    "format": "fbin",
+    "d": 512,
+    "n": 4839,
+    "row_start": 19353,
+    "total_n": 24192
+  },
+  "eval_n": 4839,
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/results/cal_family",
+  "routes": {
+    "hard": {
+      "router": {
+        "name": "hard",
+        "ids": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/ids.i32",
+        "W": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.W.f32",
+        "graph": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.micro.hnsw",
+        "gate": false,
+        "route_order": "sorted_ids",
+        "base_n": 2000000,
+        "d": 512,
+        "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.lookup.bin"
+      },
+      "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.lookup.bin"
+    },
+    "soft": {
+      "router": {
+        "name": "soft",
+        "ids": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/ids.i32",
+        "W": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/soft.W.f32",
+        "graph": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/soft.micro.hnsw",
+        "gate": false,
+        "route_order": "sorted_ids",
+        "base_n": 2000000,
+        "d": 512,
+        "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/soft.lookup.bin"
+      },
+      "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/soft.lookup.bin"
+    }
+  },
+  "schedule": [
+    [
+      {
+        "K": 100,
+        "L": 200,
+        "arm": "hard",
+        "route": "hard",
+        "group": "L200"
+      },
+      {
+        "K": 100,
+        "L": 200,
+        "arm": "soft",
+        "route": "soft",
+        "group": "L200"
+      }
+    ]
+  ],
+  "rounds": 2,
+  "tables": {}
+}

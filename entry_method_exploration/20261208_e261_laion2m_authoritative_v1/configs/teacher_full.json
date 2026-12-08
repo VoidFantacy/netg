@@ -1,0 +1,107 @@
+{
+  "base": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/data/base.fbin",
+    "format": "fbin",
+    "d": 512,
+    "n": 2000000,
+    "row_start": 0,
+    "total_n": 2000000
+  },
+  "index": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/indices/acosp_nsg.json",
+  "metric_id": 0,
+  "cpu": 15,
+  "threads": 1,
+  "dataset": "laion2m",
+  "queries": {
+    "path": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/data/train.fbin",
+    "format": "fbin",
+    "d": 512,
+    "n": 24192,
+    "row_start": 0,
+    "total_n": 24192
+  },
+  "eval_n": 24192,
+  "output_dir": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/results/teacher_full",
+  "routes": {
+    "selected": {
+      "router": {
+        "name": "hard",
+        "ids": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/ids.i32",
+        "W": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.W.f32",
+        "graph": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.micro.hnsw",
+        "gate": false,
+        "route_order": "sorted_ids",
+        "base_n": 2000000,
+        "d": 512,
+        "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.lookup.bin"
+      },
+      "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/gt10/hard.lookup.bin"
+    },
+    "gate": {
+      "router": {
+        "name": "gate",
+        "ids": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/inputs/laion2m/gate.ids.i32",
+        "W": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/laion2m/gate_disjoint_labels_v1/W.f32",
+        "graph": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/laion2m/gate_disjoint_labels_v1/gate.micro.hnsw",
+        "gate": true,
+        "route_order": "heap_pop",
+        "base_n": 2000000,
+        "d": 512,
+        "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/laion2m/gate_disjoint_labels_v1/gate.lookup.bin"
+      },
+      "lookup": "/data/netg/ACSG/entry_method_exploration/20261208_e261_laion2m_authoritative_v1/models/laion2m/gate_disjoint_labels_v1/gate.lookup.bin"
+    }
+  },
+  "schedule": [
+    [
+      {
+        "K": 100,
+        "L": 176,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "L176"
+      },
+      {
+        "K": 100,
+        "L": 176,
+        "arm": "GATE",
+        "route": "gate",
+        "group": "L176"
+      }
+    ],
+    [
+      {
+        "K": 100,
+        "L": 192,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "L192"
+      },
+      {
+        "K": 100,
+        "L": 192,
+        "arm": "GATE",
+        "route": "gate",
+        "group": "L192"
+      }
+    ],
+    [
+      {
+        "K": 100,
+        "L": 208,
+        "arm": "GT10",
+        "route": "selected",
+        "group": "L208"
+      },
+      {
+        "K": 100,
+        "L": 208,
+        "arm": "GATE",
+        "route": "gate",
+        "group": "L208"
+      }
+    ]
+  ],
+  "rounds": 1,
+  "tables": {}
+}
